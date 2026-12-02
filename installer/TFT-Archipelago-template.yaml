@@ -82,12 +82,12 @@ TFT Archipelago:
     #
     # You can define additional values between the minimum and maximum values.
     # Minimum value is 1
-    # Maximum value is 33
+    # Maximum value is 42
     10: 50
     random: 0
     random-low: 0 # random value weighted towards lower values
     random-high: 0 # random value weighted towards higher values
-    random-range-1-33: 0 # random value between 1 and 33
+    random-range-1-42: 0 # random value between 1 and 42
 
   starting_major_checks:
     # Number of major checks you can complete from the start. The others stay locked until you receive
@@ -95,12 +95,12 @@ TFT Archipelago:
     #
     # You can define additional values between the minimum and maximum values.
     # Minimum value is 1
-    # Maximum value is 33
+    # Maximum value is 42
     11: 50
     random: 0
     random-low: 0 # random value weighted towards lower values
     random-high: 0 # random value weighted towards higher values
-    random-range-1-33: 0 # random value between 1 and 33
+    random-range-1-42: 0 # random value between 1 and 42
 
   #############
   # Item Pool #

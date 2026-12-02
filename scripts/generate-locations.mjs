@@ -16,6 +16,16 @@ const MAJOR_TRAIT_BREAKPOINT_CAP = 7
 const MAJOR_TRAIT_MIN_TOP_BREAKPOINT = 3
 const MAJOR_CHAMPION_COST = 5
 const FILLER_ONLY_MIN_COST = 4
+// Set 19: 7-cost champions (Baron Nashor, Rakan, Smeech, Sona) must be unlocked first. They get no
+// major and no 3-star check, only an optional 2-star reward that never holds progression.
+const UNLOCK_ONLY_MIN_COST = 7
+
+// Traits that never get a major, with the reason
+const EXCLUDED_MAJOR_TRAITS = {
+  // Set 19: breakpoints run to 21 and count the K/DA champions' total star level, not unique
+  // champions as the app counts them. No major until the counting is measured in a live game.
+  'K/DA': 'counts star levels',
+}
 
 const EXTRA_MINOR_CHECKS = [
   { name: 'Have 3 Traits active', condition: { type: 'activeTraitCount', minimumActiveTraits: 3 } },
@@ -39,6 +49,16 @@ function pickMajorTraitBreakpoint(breakpoints) {
   return sorted.filter(value => value <= MAJOR_TRAIT_BREAKPOINT_CAP).pop() ?? null
 }
 
+// A trait major needs at least as many shop champions with the trait as the breakpoint asks for
+// (Set 19 Collab: 3/5 with Sona as its only champion)
+function countChampionsByTrait(traitsData, championIds) {
+  const counts = new Map()
+  for (const championId of championIds) {
+    for (const trait of traitsData.champions?.[championId] ?? []) counts.set(trait, (counts.get(trait) ?? 0) + 1)
+  }
+  return counts
+}
+
 function buildCatalog(traitsData) {
   const aliases = traitsData.championAliases ?? {}
   const champions = Object.entries(traitsData.championNames ?? {})
@@ -46,9 +66,11 @@ function buildCatalog(traitsData) {
     .map(([apiName, name]) => ({ apiName, name, cost: Number(traitsData.championCosts?.[apiName]) }))
     .filter(champion => Number.isFinite(champion.cost))
 
-  const majorTraits = Object.values(traitsData.traitNames ?? {})
+  const championsByTrait = countChampionsByTrait(traitsData, champions.map(champion => champion.apiName))
+  const majorTraits = [...new Set(Object.values(traitsData.traitNames ?? {}))]
+    .filter(name => EXCLUDED_MAJOR_TRAITS[name] === undefined)
     .map(name => ({ name, minimumActive: pickMajorTraitBreakpoint(traitsData.traitBreakpoints?.[name] ?? []) }))
-    .filter(trait => trait.minimumActive !== null)
+    .filter(trait => trait.minimumActive !== null && trait.minimumActive <= (championsByTrait.get(trait.name) ?? 0))
     .sort(byName)
 
   const majorChampions = champions.filter(champion => champion.cost === MAJOR_CHAMPION_COST).sort(byName)
@@ -65,12 +87,15 @@ function buildCatalog(traitsData) {
       category: 'major',
       condition: { type: 'champion', championId: champion.apiName },
     })),
-    ...starChampions.flatMap(champion => [2, 3].map(starLevel => ({
+    ...starChampions.flatMap(champion => (champion.cost >= UNLOCK_ONLY_MIN_COST ? [2] : [2, 3]).map(starLevel => ({
       name: `Field a ${starLevel}-Star ${champion.name}`,
       category: 'minor',
       condition: { type: 'champion', championId: champion.apiName, minimumStarLevel: starLevel, requiresPlayerCombat: true },
-      // 3-star 4- and 5-costs are rarely possible: nice optional rewards only, never progression
-      ...(starLevel === 3 && champion.cost >= FILLER_ONLY_MIN_COST ? { fillerOnly: true } : {}),
+      // 3-star 4- and 5-costs and any unlock-only champion are rarely possible: nice optional
+      // rewards only, never progression
+      ...((starLevel === 3 && champion.cost >= FILLER_ONLY_MIN_COST) || champion.cost >= UNLOCK_ONLY_MIN_COST
+        ? { fillerOnly: true }
+        : {}),
     }))),
     ...EXTRA_MINOR_CHECKS.map(check => ({ ...check, category: 'minor' })),
   ]

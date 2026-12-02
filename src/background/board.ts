@@ -17,10 +17,8 @@ export const itemGrantedTraits = (traitsData as TraitsData).items ?? {}
 const traitDisplayNames = (traitsData as TraitsData).traitNames ?? {}
 const championAliases = (traitsData as TraitsData).championAliases ?? {}
 
-const AVATAR_TRAIT = 'Avatar'
-
-// "Lux on your board" accepts every Lux form; Adaptor (_AD/_AP) and transforming forms (Gnar)
-// normalize to the id listed in traits.json
+// "Seraphine on your board" accepts every Seraphine form (traits.json championAliases); _AD/_AP
+// variants and transforming forms (Big/Mega/Small) normalize to the id listed in traits.json
 export function getCanonicalChampionId(championId: string): string {
   const aliased = championAliases[championId]
   if (aliased) return aliased
@@ -31,34 +29,25 @@ export function getCanonicalChampionId(championId: string): string {
   return known ? (championAliases[known] ?? known) : championId
 }
 
-// Resolve traits from the specific form first (e.g. DA_18_Lux_Inferno -> ['Avatar', 'Inferno']),
-// then fall back to the canonical id (e.g. DA_18_Akali_AP -> DA_18_Akali_AD, DA_18_GnarBig -> DA_18_GnarSmall)
+// Resolve traits from the specific form first when traits.json lists it, then fall back to the
+// canonical id (e.g. DA_SeraphineSuperstar19 -> DA_Seraphine19_Indie, DA_Ahri19 -> DA_19_Ahri)
 function getChampionBaseTraits(championId: string): string[] {
   return championTraits[championId] ?? championTraits[getCanonicalChampionId(championId)] ?? []
 }
 
-// Count trait contributions from unique canonical champions + Avatar doubling + emblems
+// Count trait contributions from unique canonical champions + emblems
 function countBoardTraits(units: { championId: string; itemIds: string[] }[]): Map<string, number> {
   const championsByTrait = new Map<string, Set<string>>()
-  const avatarBonusByTrait = new Map<string, Set<string>>()
   const emblemsByTrait = new Map<string, number>()
 
   for (const unit of units) {
     const championId = getCanonicalChampionId(unit.championId)
     const baseTraits = getChampionBaseTraits(unit.championId)
-    const isAvatar = baseTraits.includes(AVATAR_TRAIT)
 
     for (const trait of baseTraits) {
       const champions = championsByTrait.get(trait) ?? new Set<string>()
       champions.add(championId)
       championsByTrait.set(trait, champions)
-
-      // Avatar doubles the champion's chosen origin trait once per unique Avatar champion
-      if (isAvatar && trait !== AVATAR_TRAIT) {
-        const bonusChampions = avatarBonusByTrait.get(trait) ?? new Set<string>()
-        bonusChampions.add(championId)
-        avatarBonusByTrait.set(trait, bonusChampions)
-      }
     }
 
     for (const itemId of unit.itemIds) {
@@ -73,15 +62,12 @@ function countBoardTraits(units: { championId: string; itemIds: string[] }[]): M
   const traitNames = new Set([...championsByTrait.keys(), ...emblemsByTrait.keys()])
   const counts = new Map<string, number>()
   for (const name of traitNames) {
-    const numUnits = (championsByTrait.get(name)?.size ?? 0)
-      + (avatarBonusByTrait.get(name)?.size ?? 0)
-      + (emblemsByTrait.get(name) ?? 0)
-    counts.set(name, numUnits)
+    counts.set(name, (championsByTrait.get(name)?.size ?? 0) + (emblemsByTrait.get(name) ?? 0))
   }
   return counts
 }
 
-// The EoG file has no trait counts, so count unique champions + Avatar + emblems like the GEP path
+// The EoG file has no trait counts, so count unique champions + emblems like the GEP path
 export function computeClientBoardTraits(units: { championId: string; itemIds: string[] }[]): ClientBoardTrait[] {
   return [...countBoardTraits(units).entries()].map(([name, numUnits]) => {
     const breakpoints = traitBreakpoints[name] ?? []
@@ -251,7 +237,7 @@ function matchesChampion(unitChampionId: string, conditionChampionId: string): b
     || normalizeGameAssetName(unitChampionId) === normalizeGameAssetName(conditionChampionId)
 }
 
-// Riot reports trait api names (DA_18_Slayer); conditions use display names (Ravager)
+// Riot reports trait api names (DA_18_Slayer, DA_Mosher19); conditions use display names (Ravager, Slayer)
 function matchesTrait(traitApiName: string, conditionTrait: string): boolean {
   const displayName = traitDisplayNames[traitApiName] ?? traitApiName
   return normalizeGameAssetName(displayName) === normalizeGameAssetName(conditionTrait)

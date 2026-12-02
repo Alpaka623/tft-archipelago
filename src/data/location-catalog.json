@@ -1,126 +1,136 @@
 [
   {
     "id": 7431000,
-    "name": "Reach Top 4 with 3 Adaptor active",
+    "name": "Reach Top 4 with 4 Arcanist active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Adaptor",
-      "minimumActive": 3
+      "trait": "Arcanist",
+      "minimumActive": 4
     }
   },
   {
     "id": 7431001,
-    "name": "Reach Top 4 with 4 Blackthorn active",
+    "name": "Reach Top 4 with 4 Bodyguard active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Blackthorn",
+      "trait": "Bodyguard",
       "minimumActive": 4
     }
   },
   {
     "id": 7431002,
-    "name": "Reach Top 4 with 7 Blossom active",
+    "name": "Reach Top 4 with 4 Choreographer active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Blossom",
-      "minimumActive": 7
+      "trait": "Choreographer",
+      "minimumActive": 4
     }
   },
   {
     "id": 7431003,
-    "name": "Reach Top 4 with 4 Brawler active",
+    "name": "Reach Top 4 with 4 Classical active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Brawler",
+      "trait": "Classical",
       "minimumActive": 4
     }
   },
   {
     "id": 7431004,
-    "name": "Reach Top 4 with 5 Coven active",
+    "name": "Reach Top 4 with 2 Encore active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Coven",
-      "minimumActive": 5
+      "trait": "Encore",
+      "minimumActive": 2
     }
   },
   {
     "id": 7431005,
-    "name": "Reach Top 4 with 4 Defender active",
+    "name": "Reach Top 4 with 4 Frontman active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Defender",
+      "trait": "Frontman",
       "minimumActive": 4
     }
   },
   {
     "id": 7431006,
-    "name": "Reach Top 4 with 7 Elderwood active",
+    "name": "Reach Top 4 with 3 Gu Feng active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Elderwood",
-      "minimumActive": 7
-    }
-  },
-  {
-    "id": 7431007,
-    "name": "Reach Top 4 with 3 Executioner active",
-    "category": "major",
-    "condition": {
-      "type": "trait",
-      "trait": "Executioner",
+      "trait": "Gu Feng",
       "minimumActive": 3
     }
   },
   {
-    "id": 7431008,
-    "name": "Reach Top 4 with 2 Fae active",
+    "id": 7431007,
+    "name": "Reach Top 4 with 5 Heartsteel active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Fae",
+      "trait": "Heartsteel",
+      "minimumActive": 5
+    }
+  },
+  {
+    "id": 7431008,
+    "name": "Reach Top 4 with 2 Hitmaker active",
+    "category": "major",
+    "condition": {
+      "type": "trait",
+      "trait": "Hitmaker",
       "minimumActive": 2
     }
   },
   {
     "id": 7431009,
-    "name": "Reach Top 4 with 4 Hunter active",
+    "name": "Reach Top 4 with 4 Hyperpop active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Hunter",
+      "trait": "Hyperpop",
       "minimumActive": 4
     }
   },
   {
     "id": 7431010,
-    "name": "Reach Top 4 with 5 Inferno active",
+    "name": "Reach Top 4 with 3 Illbeats active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Inferno",
-      "minimumActive": 5
+      "trait": "Illbeats",
+      "minimumActive": 3
     }
   },
   {
     "id": 7431011,
-    "name": "Reach Top 4 with 4 Invoker active",
+    "name": "Reach Top 4 with 7 Ionic Spark active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Invoker",
-      "minimumActive": 4
+      "trait": "Ionic Spark",
+      "minimumActive": 7
     }
   },
   {
     "id": 7431012,
+    "name": "Reach Top 4 with 3 Jazz active",
+    "category": "major",
+    "condition": {
+      "type": "trait",
+      "trait": "Jazz",
+      "minimumActive": 3
+    }
+  },
+  {
+    "id": 7431013,
     "name": "Reach Top 4 with 4 Juggernaut active",
     "category": "major",
     "condition": {
@@ -130,1651 +140,2337 @@
     }
   },
   {
-    "id": 7431013,
-    "name": "Reach Top 4 with 4 Lunar active",
-    "category": "major",
-    "condition": {
-      "type": "trait",
-      "trait": "Lunar",
-      "minimumActive": 4
-    }
-  },
-  {
     "id": 7431014,
-    "name": "Reach Top 4 with 2 Primal active",
+    "name": "Reach Top 4 with 3 Manager active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Primal",
-      "minimumActive": 2
+      "trait": "Manager",
+      "minimumActive": 3
     }
   },
   {
     "id": 7431015,
-    "name": "Reach Top 4 with 4 Rapidfire active",
+    "name": "Reach Top 4 with 5 Pentakill active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Rapidfire",
-      "minimumActive": 4
+      "trait": "Pentakill",
+      "minimumActive": 5
     }
   },
   {
     "id": 7431016,
-    "name": "Reach Top 4 with 4 Ravager active",
+    "name": "Reach Top 4 with 4 Prodigy active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Ravager",
+      "trait": "Prodigy",
       "minimumActive": 4
     }
   },
   {
     "id": 7431017,
-    "name": "Reach Top 4 with 7 Riftbeast active",
+    "name": "Reach Top 4 with 4 Renegade active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Riftbeast",
-      "minimumActive": 7
+      "trait": "Renegade",
+      "minimumActive": 4
     }
   },
   {
     "id": 7431018,
-    "name": "Reach Top 4 with 3 Solar active",
+    "name": "Reach Top 4 with 5 Rock active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Solar",
-      "minimumActive": 3
+      "trait": "Rock",
+      "minimumActive": 5
     }
   },
   {
     "id": 7431019,
-    "name": "Reach Top 4 with 4 Spellweaver active",
+    "name": "Reach Top 4 with 4 Slayer active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Spellweaver",
+      "trait": "Slayer",
       "minimumActive": 4
     }
   },
   {
     "id": 7431020,
-    "name": "Reach Top 4 with 5 Sprykin active",
+    "name": "Reach Top 4 with 4 Swiftstriker active",
     "category": "major",
     "condition": {
       "type": "trait",
-      "trait": "Sprykin",
-      "minimumActive": 5
-    }
-  },
-  {
-    "id": 7431021,
-    "name": "Reach Top 4 with 2 Summoner active",
-    "category": "major",
-    "condition": {
-      "type": "trait",
-      "trait": "Summoner",
-      "minimumActive": 2
-    }
-  },
-  {
-    "id": 7431022,
-    "name": "Reach Top 4 with 4 Vanguard active",
-    "category": "major",
-    "condition": {
-      "type": "trait",
-      "trait": "Vanguard",
+      "trait": "Swiftstriker",
       "minimumActive": 4
     }
   },
   {
+    "id": 7431021,
+    "name": "Reach Top 4 with 3 Trickshot active",
+    "category": "major",
+    "condition": {
+      "type": "trait",
+      "trait": "Trickshot",
+      "minimumActive": 3
+    }
+  },
+  {
+    "id": 7431022,
+    "name": "Reach Top 4 with 3 True Damage active",
+    "category": "major",
+    "condition": {
+      "type": "trait",
+      "trait": "True Damage",
+      "minimumActive": 3
+    }
+  },
+  {
     "id": 7431023,
-    "name": "Reach Top 4 with Alune on your board",
+    "name": "Reach Top 4 with Akali (K/DA) on your board",
     "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Alune"
+      "championId": "DA_AkaliKDA19"
     }
   },
   {
     "id": 7431024,
-    "name": "Reach Top 4 with Ashe on your board",
+    "name": "Reach Top 4 with Akali (True Damage) on your board",
     "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ashe"
+      "championId": "DA_Akali_TrueDamage19"
     }
   },
   {
     "id": 7431025,
-    "name": "Reach Top 4 with Draven on your board",
+    "name": "Reach Top 4 with Aphelios on your board",
     "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_Draven18"
+      "championId": "DA_Aphelios19"
     }
   },
   {
     "id": 7431026,
-    "name": "Reach Top 4 with Elder Dragon on your board",
+    "name": "Reach Top 4 with Dr. Mundo on your board",
     "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_ElderDragon"
+      "championId": "DA_DrMundo19"
     }
   },
   {
     "id": 7431027,
-    "name": "Reach Top 4 with Gnar on your board",
+    "name": "Reach Top 4 with Gwen on your board",
     "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_GnarSmall"
+      "championId": "DA_Gwen19"
     }
   },
   {
     "id": 7431028,
-    "name": "Reach Top 4 with Ivern on your board",
+    "name": "Reach Top 4 with Janna on your board",
     "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ivern"
+      "championId": "DA_Janna19"
     }
   },
   {
     "id": 7431029,
-    "name": "Reach Top 4 with Kennen on your board",
+    "name": "Reach Top 4 with Lee Sin on your board",
     "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Kennen"
+      "championId": "DA_LeeSin19"
     }
   },
   {
     "id": 7431030,
-    "name": "Reach Top 4 with Lux on your board",
+    "name": "Reach Top 4 with Miss Fortune on your board",
     "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_Lux18_Base"
+      "championId": "DA_MissFortune19"
     }
   },
   {
     "id": 7431031,
-    "name": "Reach Top 4 with Maokai on your board",
+    "name": "Reach Top 4 with Mordekaiser on your board",
     "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Maokai"
+      "championId": "DA_Mordekaiser19"
     }
   },
   {
     "id": 7431032,
-    "name": "Reach Top 4 with Taric on your board",
+    "name": "Reach Top 4 with Nidalee on your board",
     "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_Taric18"
+      "championId": "DA_Nidalee19"
     }
   },
   {
     "id": 7431033,
-    "name": "Field a 2-Star Akali",
-    "category": "minor",
+    "name": "Reach Top 4 with Nunu & Willump on your board",
+    "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Akali_AD",
-      "minimumStarLevel": 2,
-      "requiresPlayerCombat": true
+      "championId": "DA_Nunu19"
     }
   },
   {
     "id": 7431034,
-    "name": "Field a 3-Star Akali",
-    "category": "minor",
+    "name": "Reach Top 4 with Pyke on your board",
+    "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Akali_AD",
-      "minimumStarLevel": 3,
-      "requiresPlayerCombat": true
+      "championId": "DA_Pyke19"
     }
   },
   {
     "id": 7431035,
-    "name": "Field a 2-Star Camille",
-    "category": "minor",
+    "name": "Reach Top 4 with Rell on your board",
+    "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Camille",
-      "minimumStarLevel": 2,
-      "requiresPlayerCombat": true
+      "championId": "DA_Rell19"
     }
   },
   {
     "id": 7431036,
-    "name": "Field a 3-Star Camille",
-    "category": "minor",
+    "name": "Reach Top 4 with Taliyah on your board",
+    "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Camille",
-      "minimumStarLevel": 3,
-      "requiresPlayerCombat": true
+      "championId": "DA_Taliyah19"
     }
   },
   {
     "id": 7431037,
-    "name": "Field a 2-Star Cinderling",
-    "category": "minor",
+    "name": "Reach Top 4 with Teemo on your board",
+    "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_Cinderling18",
-      "minimumStarLevel": 2,
-      "requiresPlayerCombat": true
+      "championId": "DA_Teemo19"
     }
   },
   {
     "id": 7431038,
-    "name": "Field a 3-Star Cinderling",
-    "category": "minor",
+    "name": "Reach Top 4 with Twisted Fate on your board",
+    "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_Cinderling18",
-      "minimumStarLevel": 3,
-      "requiresPlayerCombat": true
+      "championId": "DA_TwistedFate19"
     }
   },
   {
     "id": 7431039,
-    "name": "Field a 2-Star Karma",
-    "category": "minor",
+    "name": "Reach Top 4 with Vi on your board",
+    "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_Karma18",
-      "minimumStarLevel": 2,
-      "requiresPlayerCombat": true
+      "championId": "DA_Vi19"
     }
   },
   {
     "id": 7431040,
-    "name": "Field a 3-Star Karma",
-    "category": "minor",
+    "name": "Reach Top 4 with Vladimir on your board",
+    "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_Karma18",
-      "minimumStarLevel": 3,
-      "requiresPlayerCombat": true
+      "championId": "DA_Vladimir19"
     }
   },
   {
     "id": 7431041,
-    "name": "Field a 2-Star Kobuko",
-    "category": "minor",
+    "name": "Reach Top 4 with Zeri on your board",
+    "category": "major",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Kobuko",
-      "minimumStarLevel": 2,
-      "requiresPlayerCombat": true
+      "championId": "DA_Zeri19"
     }
   },
   {
     "id": 7431042,
-    "name": "Field a 3-Star Kobuko",
+    "name": "Field a 2-Star Elise",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Kobuko",
-      "minimumStarLevel": 3,
+      "championId": "DA_Elise19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431043,
-    "name": "Field a 2-Star Leona",
+    "name": "Field a 3-Star Elise",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Leona",
-      "minimumStarLevel": 2,
+      "championId": "DA_Elise19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431044,
-    "name": "Field a 3-Star Leona",
+    "name": "Field a 2-Star Gnar",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Leona",
-      "minimumStarLevel": 3,
+      "championId": "DA_Gnar19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431045,
-    "name": "Field a 2-Star Ornn",
+    "name": "Field a 3-Star Gnar",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ornn",
-      "minimumStarLevel": 2,
+      "championId": "DA_Gnar19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431046,
-    "name": "Field a 3-Star Ornn",
+    "name": "Field a 2-Star Katarina",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ornn",
-      "minimumStarLevel": 3,
+      "championId": "DA_Katarina19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431047,
-    "name": "Field a 2-Star Pebbles",
+    "name": "Field a 3-Star Katarina",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Sentry",
-      "minimumStarLevel": 2,
+      "championId": "DA_Katarina19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431048,
-    "name": "Field a 3-Star Pebbles",
+    "name": "Field a 2-Star Kayn",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Sentry",
-      "minimumStarLevel": 3,
+      "championId": "DA_Kayn19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431049,
-    "name": "Field a 2-Star Rakan",
+    "name": "Field a 3-Star Kayn",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Rakan",
-      "minimumStarLevel": 2,
+      "championId": "DA_Kayn19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431050,
-    "name": "Field a 3-Star Rakan",
+    "name": "Field a 2-Star Kennen",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Rakan",
-      "minimumStarLevel": 3,
+      "championId": "DA_Kennen19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431051,
-    "name": "Field a 2-Star Rek'Sai",
+    "name": "Field a 3-Star Kennen",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_RekSai",
-      "minimumStarLevel": 2,
+      "championId": "DA_Kennen19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431052,
-    "name": "Field a 3-Star Rek'Sai",
+    "name": "Field a 2-Star Kobuko",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_RekSai",
-      "minimumStarLevel": 3,
+      "championId": "DA_Kobuko19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431053,
-    "name": "Field a 2-Star Varus",
+    "name": "Field a 3-Star Kobuko",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Varus",
-      "minimumStarLevel": 2,
+      "championId": "DA_Kobuko19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431054,
-    "name": "Field a 3-Star Varus",
+    "name": "Field a 2-Star Lillia",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Varus",
-      "minimumStarLevel": 3,
+      "championId": "DA_Lillia19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431055,
-    "name": "Field a 2-Star Veigar",
+    "name": "Field a 3-Star Lillia",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Veigar",
-      "minimumStarLevel": 2,
+      "championId": "DA_Lillia19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431056,
-    "name": "Field a 3-Star Veigar",
+    "name": "Field a 2-Star Neeko",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Veigar",
-      "minimumStarLevel": 3,
+      "championId": "DA_Neeko19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431057,
-    "name": "Field a 2-Star Xayah",
+    "name": "Field a 3-Star Neeko",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Xayah",
-      "minimumStarLevel": 2,
+      "championId": "DA_Neeko19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431058,
-    "name": "Field a 3-Star Xayah",
+    "name": "Field a 2-Star Olaf",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Xayah",
-      "minimumStarLevel": 3,
+      "championId": "DA_Olaf19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431059,
-    "name": "Field a 2-Star Yorick",
+    "name": "Field a 3-Star Olaf",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Yorick",
-      "minimumStarLevel": 2,
+      "championId": "DA_Olaf19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431060,
-    "name": "Field a 3-Star Yorick",
+    "name": "Field a 2-Star Sett",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Yorick",
-      "minimumStarLevel": 3,
+      "championId": "DA_Sett19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431061,
-    "name": "Field a 2-Star Alistar",
+    "name": "Field a 3-Star Sett",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Alistar",
-      "minimumStarLevel": 2,
+      "championId": "DA_Sett19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431062,
-    "name": "Field a 3-Star Alistar",
+    "name": "Field a 2-Star Taric",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Alistar",
-      "minimumStarLevel": 3,
+      "championId": "DA_Taric19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431063,
-    "name": "Field a 2-Star Caitlyn",
+    "name": "Field a 3-Star Taric",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Caitlyn",
-      "minimumStarLevel": 2,
+      "championId": "DA_Taric19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431064,
-    "name": "Field a 3-Star Caitlyn",
+    "name": "Field a 2-Star Varus",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Caitlyn",
-      "minimumStarLevel": 3,
+      "championId": "DA_Varus19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431065,
-    "name": "Field a 2-Star Elise",
+    "name": "Field a 3-Star Varus",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Elise",
-      "minimumStarLevel": 2,
+      "championId": "DA_Varus19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431066,
-    "name": "Field a 3-Star Elise",
+    "name": "Field a 2-Star Yunara",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Elise",
-      "minimumStarLevel": 3,
+      "championId": "DA_Yunara19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431067,
-    "name": "Field a 2-Star Gromp",
+    "name": "Field a 3-Star Yunara",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Gromp18_AP",
-      "minimumStarLevel": 2,
+      "championId": "DA_Yunara19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431068,
-    "name": "Field a 3-Star Gromp",
+    "name": "Field a 2-Star Ziggs",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Gromp18_AP",
-      "minimumStarLevel": 3,
+      "championId": "DA_Ziggs19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431069,
-    "name": "Field a 2-Star Kayle",
+    "name": "Field a 3-Star Ziggs",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Kayle",
-      "minimumStarLevel": 2,
+      "championId": "DA_Ziggs19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431070,
-    "name": "Field a 3-Star Kayle",
+    "name": "Field a 2-Star Zoe",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Kayle",
-      "minimumStarLevel": 3,
+      "championId": "DA_Zoe19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431071,
-    "name": "Field a 2-Star LeBlanc",
+    "name": "Field a 3-Star Zoe",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_LeBlanc",
-      "minimumStarLevel": 2,
+      "championId": "DA_Zoe19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431072,
-    "name": "Field a 3-Star LeBlanc",
+    "name": "Field a 2-Star Annie",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_LeBlanc",
-      "minimumStarLevel": 3,
+      "championId": "DA_Annie19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431073,
-    "name": "Field a 2-Star Murkwolf",
+    "name": "Field a 3-Star Annie",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Murkwolf18",
-      "minimumStarLevel": 2,
+      "championId": "DA_Annie19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431074,
-    "name": "Field a 3-Star Murkwolf",
+    "name": "Field a 2-Star Ashe",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Murkwolf18",
-      "minimumStarLevel": 3,
+      "championId": "DA_Ashe19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431075,
-    "name": "Field a 2-Star Scuttlecrab",
+    "name": "Field a 3-Star Ashe",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Scuttlecrab18",
-      "minimumStarLevel": 2,
+      "championId": "DA_Ashe19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431076,
-    "name": "Field a 3-Star Scuttlecrab",
+    "name": "Field a 2-Star Camille",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Scuttlecrab18",
-      "minimumStarLevel": 3,
+      "championId": "DA_Camille19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431077,
-    "name": "Field a 2-Star Sejuani",
+    "name": "Field a 3-Star Camille",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Sejuani",
-      "minimumStarLevel": 2,
+      "championId": "DA_Camille19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431078,
-    "name": "Field a 3-Star Sejuani",
+    "name": "Field a 2-Star Ezreal",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Sejuani",
-      "minimumStarLevel": 3,
+      "championId": "DA_Ezreal19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431079,
-    "name": "Field a 2-Star Shen",
+    "name": "Field a 3-Star Ezreal",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Shen",
-      "minimumStarLevel": 2,
+      "championId": "DA_Ezreal19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431080,
-    "name": "Field a 3-Star Shen",
+    "name": "Field a 2-Star Gragas",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Shen",
-      "minimumStarLevel": 3,
+      "championId": "DA_Gragas19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431081,
-    "name": "Field a 2-Star Teemo",
+    "name": "Field a 3-Star Gragas",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Teemo",
-      "minimumStarLevel": 2,
+      "championId": "DA_Gragas19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431082,
-    "name": "Field a 3-Star Teemo",
+    "name": "Field a 2-Star Illaoi",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Teemo",
-      "minimumStarLevel": 3,
+      "championId": "DA_Illaoi19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431083,
-    "name": "Field a 2-Star Warwick",
+    "name": "Field a 3-Star Illaoi",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Warwick",
-      "minimumStarLevel": 2,
+      "championId": "DA_Illaoi19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431084,
-    "name": "Field a 3-Star Warwick",
+    "name": "Field a 2-Star Jax",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Warwick",
-      "minimumStarLevel": 3,
+      "championId": "DA_Jax19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431085,
-    "name": "Field a 2-Star Yunara",
+    "name": "Field a 3-Star Jax",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Yunara",
-      "minimumStarLevel": 2,
+      "championId": "DA_Jax19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431086,
-    "name": "Field a 3-Star Yunara",
+    "name": "Field a 2-Star Karthus",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Yunara",
-      "minimumStarLevel": 3,
+      "championId": "DA_Karthus19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431087,
-    "name": "Field a 2-Star Azir",
+    "name": "Field a 3-Star Karthus",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Azir",
-      "minimumStarLevel": 2,
+      "championId": "DA_Karthus19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431088,
-    "name": "Field a 3-Star Azir",
+    "name": "Field a 2-Star Lucian",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Azir",
-      "minimumStarLevel": 3,
+      "championId": "DA_Lucian19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431089,
-    "name": "Field a 2-Star Cassiopeia",
+    "name": "Field a 3-Star Lucian",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Cassiopeia",
-      "minimumStarLevel": 2,
+      "championId": "DA_Lucian19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431090,
-    "name": "Field a 3-Star Cassiopeia",
+    "name": "Field a 2-Star Lulu",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Cassiopeia",
-      "minimumStarLevel": 3,
+      "championId": "DA_Lulu19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431091,
-    "name": "Field a 2-Star Diana",
+    "name": "Field a 3-Star Lulu",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Diana",
-      "minimumStarLevel": 2,
+      "championId": "DA_Lulu19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431092,
-    "name": "Field a 3-Star Diana",
+    "name": "Field a 2-Star Lux",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Diana",
-      "minimumStarLevel": 3,
+      "championId": "DA_Lux19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431093,
-    "name": "Field a 2-Star Fiddlesticks",
+    "name": "Field a 3-Star Lux",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Fiddlesticks18",
-      "minimumStarLevel": 2,
+      "championId": "DA_Lux19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431094,
-    "name": "Field a 3-Star Fiddlesticks",
+    "name": "Field a 2-Star Nasus",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Fiddlesticks18",
-      "minimumStarLevel": 3,
+      "championId": "DA_Nasus19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431095,
-    "name": "Field a 2-Star Hecarim",
+    "name": "Field a 3-Star Nasus",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Hecarim",
-      "minimumStarLevel": 2,
+      "championId": "DA_Nasus19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431096,
-    "name": "Field a 3-Star Hecarim",
+    "name": "Field a 2-Star Qiyana",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Hecarim",
-      "minimumStarLevel": 3,
+      "championId": "DA_Qiyana19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431097,
-    "name": "Field a 2-Star Kha'Zix",
+    "name": "Field a 3-Star Qiyana",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_KhaZix",
-      "minimumStarLevel": 2,
+      "championId": "DA_Qiyana19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431098,
-    "name": "Field a 3-Star Kha'Zix",
+    "name": "Field a 2-Star Renata Glasc",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_KhaZix",
-      "minimumStarLevel": 3,
+      "championId": "DA_RenataGlasc19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431099,
-    "name": "Field a 2-Star Kog'Maw",
+    "name": "Field a 3-Star Renata Glasc",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_KogMaw18_AD",
-      "minimumStarLevel": 2,
+      "championId": "DA_RenataGlasc19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431100,
-    "name": "Field a 3-Star Kog'Maw",
+    "name": "Field a 2-Star Renekton",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_KogMaw18_AD",
-      "minimumStarLevel": 3,
+      "championId": "DA_Renekton19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431101,
-    "name": "Field a 2-Star Krug",
+    "name": "Field a 3-Star Renekton",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Krug18",
-      "minimumStarLevel": 2,
+      "championId": "DA_Renekton19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431102,
-    "name": "Field a 3-Star Krug",
+    "name": "Field a 2-Star Samira",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Krug18",
-      "minimumStarLevel": 3,
+      "championId": "DA_Samira19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431103,
-    "name": "Field a 2-Star Mama Beak",
+    "name": "Field a 3-Star Samira",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_CrimsonRaptor18",
-      "minimumStarLevel": 2,
+      "championId": "DA_Samira19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431104,
-    "name": "Field a 3-Star Mama Beak",
+    "name": "Field a 2-Star Seraphine",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_CrimsonRaptor18",
-      "minimumStarLevel": 3,
+      "championId": "DA_Seraphine19_Indie",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431105,
-    "name": "Field a 2-Star Master Yi",
+    "name": "Field a 3-Star Seraphine",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_MasterYi_AD",
-      "minimumStarLevel": 2,
+      "championId": "DA_Seraphine19_Indie",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431106,
-    "name": "Field a 3-Star Master Yi",
+    "name": "Field a 2-Star Tristana",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_MasterYi_AD",
-      "minimumStarLevel": 3,
+      "championId": "DA_Tristana19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431107,
-    "name": "Field a 2-Star Rammus",
+    "name": "Field a 3-Star Tristana",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Rammus",
-      "minimumStarLevel": 2,
+      "championId": "DA_Tristana19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431108,
-    "name": "Field a 3-Star Rammus",
+    "name": "Field a 2-Star Amumu",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Rammus",
-      "minimumStarLevel": 3,
+      "championId": "DA_Amumu19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431109,
-    "name": "Field a 2-Star Rengar",
+    "name": "Field a 3-Star Amumu",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Rengar",
-      "minimumStarLevel": 2,
+      "championId": "DA_Amumu19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431110,
-    "name": "Field a 3-Star Rengar",
+    "name": "Field a 2-Star Bard",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Rengar",
-      "minimumStarLevel": 3,
+      "championId": "DA_Bard19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431111,
-    "name": "Field a 2-Star Tristana",
+    "name": "Field a 3-Star Bard",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Tristana",
-      "minimumStarLevel": 2,
+      "championId": "DA_Bard19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431112,
-    "name": "Field a 3-Star Tristana",
+    "name": "Field a 2-Star Braum",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Tristana",
-      "minimumStarLevel": 3,
+      "championId": "DA_Braum19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431113,
-    "name": "Field a 2-Star Vi",
+    "name": "Field a 3-Star Braum",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Vi18",
-      "minimumStarLevel": 2,
+      "championId": "DA_Braum19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431114,
-    "name": "Field a 3-Star Vi",
+    "name": "Field a 2-Star Briar",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Vi18",
-      "minimumStarLevel": 3,
+      "championId": "DA_Briar19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431115,
-    "name": "Field a 2-Star Ahri",
+    "name": "Field a 3-Star Briar",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ahri",
-      "minimumStarLevel": 2,
+      "championId": "DA_Briar19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431116,
-    "name": "Field a 3-Star Ahri",
+    "name": "Field a 2-Star Draven",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ahri",
-      "minimumStarLevel": 3,
+      "championId": "DA_Draven19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431117,
-    "name": "Field a 2-Star Amumu",
+    "name": "Field a 3-Star Draven",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Amumu18",
-      "minimumStarLevel": 2,
+      "championId": "DA_Draven19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431118,
-    "name": "Field a 3-Star Amumu",
+    "name": "Field a 2-Star Ekko",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Amumu18",
-      "minimumStarLevel": 3,
+      "championId": "DA_Ekko19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431119,
-    "name": "Field a 2-Star Aphelios",
+    "name": "Field a 3-Star Ekko",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Aphelios",
-      "minimumStarLevel": 2,
+      "championId": "DA_Ekko19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431120,
-    "name": "Field a 3-Star Aphelios",
+    "name": "Field a 2-Star Evelynn",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Aphelios",
-      "minimumStarLevel": 3,
+      "championId": "DA_Evelynn19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431121,
-    "name": "Field a 2-Star Brambleback",
+    "name": "Field a 3-Star Evelynn",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Brambleback18",
-      "minimumStarLevel": 2,
+      "championId": "DA_Evelynn19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431122,
-    "name": "Field a 3-Star Brambleback",
+    "name": "Field a 2-Star Galio",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Brambleback18",
-      "minimumStarLevel": 3,
+      "championId": "DA_Galio19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431123,
-    "name": "Field a 2-Star Ezreal",
+    "name": "Field a 3-Star Galio",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ezreal",
-      "minimumStarLevel": 2,
+      "championId": "DA_Galio19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431124,
-    "name": "Field a 3-Star Ezreal",
+    "name": "Field a 2-Star K'Sante",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ezreal",
-      "minimumStarLevel": 3,
+      "championId": "DA_KSante19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431125,
-    "name": "Field a 2-Star Lillia",
+    "name": "Field a 3-Star K'Sante",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Lillia",
-      "minimumStarLevel": 2,
+      "championId": "DA_KSante19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431126,
-    "name": "Field a 3-Star Lillia",
+    "name": "Field a 2-Star Kai'Sa",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Lillia",
-      "minimumStarLevel": 3,
+      "championId": "DA_Kaisa19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431127,
-    "name": "Field a 2-Star Malphite",
+    "name": "Field a 3-Star Kai'Sa",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Malphite",
-      "minimumStarLevel": 2,
+      "championId": "DA_Kaisa19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431128,
-    "name": "Field a 3-Star Malphite",
+    "name": "Field a 2-Star Malzahar",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Malphite",
-      "minimumStarLevel": 3,
+      "championId": "DA_Malzahar19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431129,
-    "name": "Field a 2-Star Morgana",
+    "name": "Field a 3-Star Malzahar",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Morgana",
-      "minimumStarLevel": 2,
+      "championId": "DA_Malzahar19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431130,
-    "name": "Field a 3-Star Morgana",
+    "name": "Field a 2-Star Senna",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Morgana",
-      "minimumStarLevel": 3,
+      "championId": "DA_Senna19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431131,
-    "name": "Field a 2-Star Nidalee",
+    "name": "Field a 3-Star Senna",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Nidalee18_AP",
-      "minimumStarLevel": 2,
+      "championId": "DA_Senna19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431132,
-    "name": "Field a 3-Star Nidalee",
+    "name": "Field a 2-Star Swain",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Nidalee18_AP",
-      "minimumStarLevel": 3,
+      "championId": "DA_Swain19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431133,
-    "name": "Field a 2-Star Sentinel",
+    "name": "Field a 3-Star Swain",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Sentinel18",
-      "minimumStarLevel": 2,
+      "championId": "DA_Swain19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431134,
-    "name": "Field a 3-Star Sentinel",
+    "name": "Field a 2-Star Syndra",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Sentinel18",
-      "minimumStarLevel": 3,
+      "championId": "DA_Syndra19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431135,
-    "name": "Field a 2-Star Sett",
+    "name": "Field a 3-Star Syndra",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Sett",
-      "minimumStarLevel": 2,
+      "championId": "DA_Syndra19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431136,
-    "name": "Field a 3-Star Sett",
+    "name": "Field a 2-Star Tibbers",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Sett",
-      "minimumStarLevel": 3,
+      "championId": "DA_Tibbers19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431137,
-    "name": "Field a 2-Star Sivir",
+    "name": "Field a 3-Star Tibbers",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Sivir",
-      "minimumStarLevel": 2,
+      "championId": "DA_Tibbers19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431138,
-    "name": "Field a 3-Star Sivir",
+    "name": "Field a 2-Star Viego",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Sivir",
-      "minimumStarLevel": 3,
+      "championId": "DA_Viego19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431139,
-    "name": "Field a 2-Star Soraka",
+    "name": "Field a 3-Star Viego",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Soraka",
-      "minimumStarLevel": 2,
+      "championId": "DA_Viego19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     }
   },
   {
     "id": 7431140,
-    "name": "Field a 3-Star Soraka",
+    "name": "Field a 2-Star Ahri",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Soraka",
-      "minimumStarLevel": 3,
-      "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
-  },
-  {
-    "id": 7431141,
-    "name": "Field a 2-Star Zyra",
-    "category": "minor",
-    "condition": {
-      "type": "champion",
-      "championId": "DA_18_Zyra",
+      "championId": "DA_19_Ahri",
       "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
-    "id": 7431142,
-    "name": "Field a 3-Star Zyra",
+    "id": 7431141,
+    "name": "Field a 3-Star Ahri",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Zyra",
+      "championId": "DA_19_Ahri",
       "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     },
     "fillerOnly": true
   },
   {
+    "id": 7431142,
+    "name": "Field a 2-Star Alistar",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Alistar19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
     "id": 7431143,
+    "name": "Field a 3-Star Alistar",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Alistar19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431144,
     "name": "Field a 2-Star Alune",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Alune",
+      "championId": "DA_Alune19",
       "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
-    "id": 7431144,
+    "id": 7431145,
     "name": "Field a 3-Star Alune",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Alune",
+      "championId": "DA_Alune19",
       "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     },
     "fillerOnly": true
-  },
-  {
-    "id": 7431145,
-    "name": "Field a 2-Star Ashe",
-    "category": "minor",
-    "condition": {
-      "type": "champion",
-      "championId": "DA_18_Ashe",
-      "minimumStarLevel": 2,
-      "requiresPlayerCombat": true
-    }
   },
   {
     "id": 7431146,
-    "name": "Field a 3-Star Ashe",
+    "name": "Field a 2-Star Aurora",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ashe",
-      "minimumStarLevel": 3,
+      "championId": "DA_Aurora19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431147,
-    "name": "Field a 2-Star Draven",
+    "name": "Field a 3-Star Aurora",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Draven18",
-      "minimumStarLevel": 2,
+      "championId": "DA_Aurora19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
-    }
+    },
+    "fillerOnly": true
   },
   {
     "id": 7431148,
-    "name": "Field a 3-Star Draven",
+    "name": "Field a 2-Star Garen",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Draven18",
-      "minimumStarLevel": 3,
+      "championId": "DA_Garen19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431149,
-    "name": "Field a 2-Star Elder Dragon",
+    "name": "Field a 3-Star Garen",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_ElderDragon",
-      "minimumStarLevel": 2,
+      "championId": "DA_Garen19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
-    }
+    },
+    "fillerOnly": true
   },
   {
     "id": 7431150,
-    "name": "Field a 3-Star Elder Dragon",
+    "name": "Field a 2-Star Graves",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_ElderDragon",
-      "minimumStarLevel": 3,
+      "championId": "DA_Graves19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431151,
-    "name": "Field a 2-Star Gnar",
+    "name": "Field a 3-Star Graves",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_GnarSmall",
-      "minimumStarLevel": 2,
+      "championId": "DA_Graves19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
-    }
+    },
+    "fillerOnly": true
   },
   {
     "id": 7431152,
-    "name": "Field a 3-Star Gnar",
+    "name": "Field a 2-Star Jhin",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_GnarSmall",
-      "minimumStarLevel": 3,
+      "championId": "DA_Jhin19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431153,
-    "name": "Field a 2-Star Ivern",
+    "name": "Field a 3-Star Jhin",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ivern",
-      "minimumStarLevel": 2,
+      "championId": "DA_Jhin19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
-    }
+    },
+    "fillerOnly": true
   },
   {
     "id": 7431154,
-    "name": "Field a 3-Star Ivern",
+    "name": "Field a 2-Star Jinx",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Ivern",
-      "minimumStarLevel": 3,
+      "championId": "DA_Jinx19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431155,
-    "name": "Field a 2-Star Kennen",
+    "name": "Field a 3-Star Jinx",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Kennen",
-      "minimumStarLevel": 2,
+      "championId": "DA_Jinx19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
-    }
+    },
+    "fillerOnly": true
   },
   {
     "id": 7431156,
-    "name": "Field a 3-Star Kennen",
+    "name": "Field a 2-Star Kayle",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Kennen",
-      "minimumStarLevel": 3,
+      "championId": "DA_Kayle19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431157,
-    "name": "Field a 2-Star Lux",
+    "name": "Field a 3-Star Kayle",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Lux18_Base",
-      "minimumStarLevel": 2,
+      "championId": "DA_Kayle19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
-    }
+    },
+    "fillerOnly": true
   },
   {
     "id": 7431158,
-    "name": "Field a 3-Star Lux",
+    "name": "Field a 2-Star Leona",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Lux18_Base",
-      "minimumStarLevel": 3,
+      "championId": "DA_Leona19",
+      "minimumStarLevel": 2,
       "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
+    }
   },
   {
     "id": 7431159,
-    "name": "Field a 2-Star Maokai",
+    "name": "Field a 3-Star Leona",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Maokai",
-      "minimumStarLevel": 2,
+      "championId": "DA_Leona19",
+      "minimumStarLevel": 3,
       "requiresPlayerCombat": true
-    }
+    },
+    "fillerOnly": true
   },
   {
     "id": 7431160,
-    "name": "Field a 3-Star Maokai",
+    "name": "Field a 2-Star Locke",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_18_Maokai",
-      "minimumStarLevel": 3,
-      "requiresPlayerCombat": true
-    },
-    "fillerOnly": true
-  },
-  {
-    "id": 7431161,
-    "name": "Field a 2-Star Taric",
-    "category": "minor",
-    "condition": {
-      "type": "champion",
-      "championId": "DA_Taric18",
+      "championId": "DA_Locke19",
       "minimumStarLevel": 2,
       "requiresPlayerCombat": true
     }
   },
   {
-    "id": 7431162,
-    "name": "Field a 3-Star Taric",
+    "id": 7431161,
+    "name": "Field a 3-Star Locke",
     "category": "minor",
     "condition": {
       "type": "champion",
-      "championId": "DA_Taric18",
+      "championId": "DA_Locke19",
       "minimumStarLevel": 3,
       "requiresPlayerCombat": true
     },
     "fillerOnly": true
   },
   {
+    "id": 7431162,
+    "name": "Field a 2-Star Mel",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Mel19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
     "id": 7431163,
+    "name": "Field a 3-Star Mel",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Mel19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431164,
+    "name": "Field a 2-Star Shyvana",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Shyvana19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431165,
+    "name": "Field a 3-Star Shyvana",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Shyvana19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431166,
+    "name": "Field a 2-Star Thresh",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Thresh19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431167,
+    "name": "Field a 3-Star Thresh",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Thresh19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431168,
+    "name": "Field a 2-Star Vayne",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Vayne19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431169,
+    "name": "Field a 3-Star Vayne",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Vayne19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431170,
+    "name": "Field a 2-Star Wukong",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Wukong19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431171,
+    "name": "Field a 3-Star Wukong",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Wukong19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431172,
+    "name": "Field a 2-Star Xayah",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Xayah19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431173,
+    "name": "Field a 3-Star Xayah",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Xayah19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431174,
+    "name": "Field a 2-Star Yasuo",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Yasuo19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431175,
+    "name": "Field a 3-Star Yasuo",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Yasuo19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431176,
+    "name": "Field a 2-Star Yone",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Yone19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431177,
+    "name": "Field a 3-Star Yone",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Yone19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431178,
+    "name": "Field a 2-Star Yorick",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Yorick19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431179,
+    "name": "Field a 3-Star Yorick",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Yorick19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431180,
+    "name": "Field a 2-Star Yuumi",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Yuumi19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431181,
+    "name": "Field a 3-Star Yuumi",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Yuumi19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431182,
+    "name": "Field a 2-Star Zac",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Zac19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431183,
+    "name": "Field a 3-Star Zac",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Zac19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431184,
+    "name": "Field a 2-Star Akali (K/DA)",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_AkaliKDA19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431185,
+    "name": "Field a 3-Star Akali (K/DA)",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_AkaliKDA19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431186,
+    "name": "Field a 2-Star Akali (True Damage)",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Akali_TrueDamage19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431187,
+    "name": "Field a 3-Star Akali (True Damage)",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Akali_TrueDamage19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431188,
+    "name": "Field a 2-Star Aphelios",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Aphelios19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431189,
+    "name": "Field a 3-Star Aphelios",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Aphelios19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431190,
+    "name": "Field a 2-Star Dr. Mundo",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_DrMundo19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431191,
+    "name": "Field a 3-Star Dr. Mundo",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_DrMundo19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431192,
+    "name": "Field a 2-Star Gwen",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Gwen19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431193,
+    "name": "Field a 3-Star Gwen",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Gwen19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431194,
+    "name": "Field a 2-Star Janna",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Janna19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431195,
+    "name": "Field a 3-Star Janna",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Janna19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431196,
+    "name": "Field a 2-Star Lee Sin",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_LeeSin19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431197,
+    "name": "Field a 3-Star Lee Sin",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_LeeSin19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431198,
+    "name": "Field a 2-Star Miss Fortune",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_MissFortune19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431199,
+    "name": "Field a 3-Star Miss Fortune",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_MissFortune19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431200,
+    "name": "Field a 2-Star Mordekaiser",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Mordekaiser19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431201,
+    "name": "Field a 3-Star Mordekaiser",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Mordekaiser19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431202,
+    "name": "Field a 2-Star Nidalee",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Nidalee19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431203,
+    "name": "Field a 3-Star Nidalee",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Nidalee19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431204,
+    "name": "Field a 2-Star Nunu & Willump",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Nunu19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431205,
+    "name": "Field a 3-Star Nunu & Willump",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Nunu19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431206,
+    "name": "Field a 2-Star Pyke",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Pyke19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431207,
+    "name": "Field a 3-Star Pyke",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Pyke19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431208,
+    "name": "Field a 2-Star Rell",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Rell19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431209,
+    "name": "Field a 3-Star Rell",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Rell19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431210,
+    "name": "Field a 2-Star Taliyah",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Taliyah19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431211,
+    "name": "Field a 3-Star Taliyah",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Taliyah19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431212,
+    "name": "Field a 2-Star Teemo",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Teemo19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431213,
+    "name": "Field a 3-Star Teemo",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Teemo19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431214,
+    "name": "Field a 2-Star Twisted Fate",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_TwistedFate19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431215,
+    "name": "Field a 3-Star Twisted Fate",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_TwistedFate19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431216,
+    "name": "Field a 2-Star Vi",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Vi19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431217,
+    "name": "Field a 3-Star Vi",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Vi19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431218,
+    "name": "Field a 2-Star Vladimir",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Vladimir19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431219,
+    "name": "Field a 3-Star Vladimir",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Vladimir19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431220,
+    "name": "Field a 2-Star Zeri",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Zeri19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    }
+  },
+  {
+    "id": 7431221,
+    "name": "Field a 3-Star Zeri",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Zeri19",
+      "minimumStarLevel": 3,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431222,
+    "name": "Field a 2-Star Baron Nashor",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_BaronNashor19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431223,
+    "name": "Field a 2-Star Rakan",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Rakan19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431224,
+    "name": "Field a 2-Star Smeech",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Smeech19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431225,
+    "name": "Field a 2-Star Sona",
+    "category": "minor",
+    "condition": {
+      "type": "champion",
+      "championId": "DA_Sona19",
+      "minimumStarLevel": 2,
+      "requiresPlayerCombat": true
+    },
+    "fillerOnly": true
+  },
+  {
+    "id": 7431226,
     "name": "Have 3 Traits active",
     "condition": {
       "type": "activeTraitCount",
@@ -1783,7 +2479,7 @@
     "category": "minor"
   },
   {
-    "id": 7431164,
+    "id": 7431227,
     "name": "Have 5 Traits active",
     "condition": {
       "type": "activeTraitCount",
@@ -1792,7 +2488,7 @@
     "category": "minor"
   },
   {
-    "id": 7431165,
+    "id": 7431228,
     "name": "Reach 50 gold",
     "condition": {
       "type": "gold",
@@ -1801,7 +2497,7 @@
     "category": "minor"
   },
   {
-    "id": 7431166,
+    "id": 7431229,
     "name": "Reach 80 gold",
     "condition": {
       "type": "gold",
@@ -1810,7 +2506,7 @@
     "category": "minor"
   },
   {
-    "id": 7431167,
+    "id": 7431230,
     "name": "Reach 100 gold",
     "condition": {
       "type": "gold",
@@ -1819,7 +2515,7 @@
     "category": "minor"
   },
   {
-    "id": 7431168,
+    "id": 7431231,
     "name": "Reach level 8",
     "condition": {
       "type": "level",
@@ -1828,7 +2524,7 @@
     "category": "minor"
   },
   {
-    "id": 7431169,
+    "id": 7431232,
     "name": "Reach level 9",
     "condition": {
       "type": "level",
@@ -1837,7 +2533,7 @@
     "category": "minor"
   },
   {
-    "id": 7431170,
+    "id": 7431233,
     "name": "Reach Stage 5",
     "condition": {
       "type": "stage",

@@ -18,7 +18,10 @@ import {
 type ChecksView = 'majors' | 'champions' | 'other'
 type StatusFilter = 'missing' | 'done' | 'all'
 
-const COSTS = [1, 2, 3, 4, 5]
+// Every cost with a star check, e.g. 1-5 plus the unlock-only 7-costs of Set 19
+const COSTS = [...new Set(CHAMPION_STAR_CHECKS.map(check => (
+  check.condition.type === 'champion' ? getChampionCost(check.condition.championId) : 0
+)))].filter(cost => cost > 0).sort((left, right) => left - right)
 
 interface ChampionRow {
   championId: string

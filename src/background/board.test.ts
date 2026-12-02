@@ -91,7 +91,7 @@ describe('stage and round numbers', () => {
   })
 })
 
-describe('Lux (Avatar) and transforming champion forms', () => {
+describe('Set 19 champion forms, ids and traits', () => {
   function clientResult(units: { championId: string; starLevel?: number; itemIds?: string[] }[]): ClientMatchResult {
     const normalized = units.map(unit => ({
       championId: unit.championId,
@@ -101,7 +101,7 @@ describe('Lux (Avatar) and transforming champion forms', () => {
     }))
     return {
       gameId: 1,
-      queueId: 1100,
+      queueId: 1090,
       placement: 1,
       level: 8,
       lastRound: 30,
@@ -111,66 +111,44 @@ describe('Lux (Avatar) and transforming champion forms', () => {
     }
   }
 
-  it('counts Lux variant origin traits twice via Avatar without losing the origin to the base alias', () => {
-    const faeTraits = computeClientBoardTraits([{ championId: 'DA_18_Lux_Fae', itemIds: [] }])
-    expect(faeTraits.find(entry => entry.name === 'Fae')).toMatchObject({ numUnits: 2, tierCurrent: 1 })
-    expect(faeTraits.find(entry => entry.name === 'Avatar')).toMatchObject({ numUnits: 1, tierCurrent: 1 })
-
-    const infernoResult = clientResult([
-      { championId: 'DA_18_Lux_Inferno' },
-      { championId: 'DA_18_Akali_AP' },
-      { championId: 'DA_18_Kennen' },
-      { championId: 'DA_18_Shen' },
-      { championId: 'DA_18_Varus' },
-    ])
-    expect(infernoResult.traits.find(entry => entry.name === 'Inferno')?.numUnits).toBe(6)
-    expect(isLocationCheckSatisfiedByClientResult(
-      check({ type: 'trait', trait: 'Inferno', minimumActive: 5 }),
-      infernoResult,
-    )).toBe(true)
-    expect(isLocationCheckSatisfiedByClientResult(
-      check({ type: 'champion', championId: 'DA_Lux18_Base' }),
-      infernoResult,
-    )).toBe(true)
+  it('maps asset names and non-shop forms to the shop champion', () => {
+    // The Set 19 client log writes both DA_19_Ahri and DA_Ahri19
+    expect(getCanonicalChampionId('DA_Ahri19')).toBe('DA_19_Ahri')
+    expect(getCanonicalChampionId('DA_19_Ahri')).toBe('DA_19_Ahri')
+    expect(getCanonicalChampionId('DA_SeraphineRisingStar19')).toBe('DA_Seraphine19_Indie')
+    expect(getCanonicalChampionId('DA_SeraphineSuperstar19')).toBe('DA_Seraphine19_Indie')
+    expect(getCanonicalChampionId('DA_Sona19_KDA')).toBe('DA_Sona19')
+    expect(getCanonicalChampionId('DA_Nidalee19_Cougar')).toBe('DA_Nidalee19')
+    expect(getCanonicalChampionId('TFT_Shyvana19')).toBe('DA_Shyvana19')
+    expect(getCanonicalChampionId('DA_Gnar19')).toBe('DA_Gnar19')
+    // Bard's Meeps are not Bard
+    expect(getCanonicalChampionId('DA_Bard19_Meeps')).not.toBe('DA_Bard19')
   })
 
-  it('does not double-count duplicate Lux copies and handles emblems on Lux accurately', () => {
-    const duplicateLux = computeClientBoardTraits([
-      { championId: 'DA_18_Lux_Inferno', itemIds: ['DA_18_EmblemInferno', 'DA_18_EmblemBrawler'] },
-      { championId: 'DA_18_Lux_Inferno', itemIds: [] },
-    ])
-    expect(duplicateLux.find(entry => entry.name === 'Inferno')?.numUnits).toBe(2)
-    expect(duplicateLux.find(entry => entry.name === 'Brawler')?.numUnits).toBe(1)
+  it('keeps the K/DA and True Damage Akali apart', () => {
+    const result = clientResult([{ championId: 'DA_Akali_TrueDamage19_3StarCopy', starLevel: 3 }])
+
+    expect(isLocationCheckSatisfiedByClientResult(check({ type: 'champion', championId: 'DA_Akali_TrueDamage19' }), result)).toBe(true)
+    expect(isLocationCheckSatisfiedByClientResult(check({ type: 'champion', championId: 'DA_AkaliKDA19' }), result)).toBe(false)
   })
 
-  it('applies Avatar doubling in GEP board validation too', () => {
-    const snapshot = board({ name: 'DA_18_Lux_Fae' })
-    expect(isLocationCheckSatisfied(check({ type: 'trait', trait: 'Fae', minimumActive: 2 }), context({ snapshot }))).toBe(true)
+  it('counts forms once and adds emblems, including the placeholder Prodigy emblem', () => {
+    const result = clientResult([
+      { championId: 'DA_Shyvana19_Dragon' },
+      { championId: 'DA_Shyvana19' },
+      { championId: 'DA_Annie19' },
+      { championId: 'DA_Lux19', itemIds: ['DA_Prodigy19_Emblem'] },
+      { championId: 'DA_Kobuko19', itemIds: ['DA_IonicSpark19_Emblem', 'DA_Prodigy19_Emblem'] },
+    ])
+
+    expect(result.traits.find(entry => entry.name === 'Ionic Spark')?.numUnits).toBe(4)
+    // Lux already is Prodigy, so only the emblem on Kobuko counts
+    expect(result.traits.find(entry => entry.name === 'Prodigy')?.numUnits).toBe(2)
+    expect(isLocationCheckSatisfiedByClientResult(check({ type: 'trait', trait: 'Ionic Spark', minimumActive: 4 }), result)).toBe(true)
   })
 
-  it('normalizes Mega Gnar forms to DA_18_GnarSmall for champion, cost and Brawler checks', () => {
-    expect(getCanonicalChampionId('DA_18_GnarBig')).toBe('DA_18_GnarSmall')
-    expect(getCanonicalChampionId('DA_18_GnarMega')).toBe('DA_18_GnarSmall')
-    expect(getCanonicalChampionId('DA_18_Gnar')).toBe('DA_18_GnarSmall')
-
-    const brawlerResult = clientResult([
-      { championId: 'DA_18_GnarBig', starLevel: 2 },
-      { championId: 'DA_18_Alistar' },
-      { championId: 'DA_18_Kobuko' },
-      { championId: 'DA_18_Sett' },
-    ])
-    expect(brawlerResult.traits.find(entry => entry.name === 'Brawler')?.numUnits).toBe(4)
-    expect(isLocationCheckSatisfiedByClientResult(
-      check({ type: 'trait', trait: 'Brawler', minimumActive: 4 }),
-      brawlerResult,
-    )).toBe(true)
-    expect(isLocationCheckSatisfiedByClientResult(
-      check({ type: 'champion', championId: 'DA_18_GnarSmall' }),
-      brawlerResult,
-    )).toBe(true)
-    expect(isLocationCheckSatisfiedByClientResult(
-      check({ type: 'unit', cost: 5, minimumStarLevel: 2 }),
-      brawlerResult,
-    )).toBe(true)
+  it('treats Beach Pop as active with one champion', () => {
+    const traits = computeClientBoardTraits([{ championId: 'DA_Ashe19', itemIds: [] }])
+    expect(traits.find(entry => entry.name === 'Beach Pop')).toMatchObject({ numUnits: 1, tierCurrent: 1 })
   })
 })

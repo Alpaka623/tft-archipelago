@@ -28,6 +28,7 @@
   --cost-3: #60a5fa;
   --cost-4: #c084fc;
   --cost-5: #fbbf24;
+  --cost-7: #f472b6;
   --radius: 10px;
   color: var(--text);
   background: var(--bg);
@@ -64,6 +65,7 @@ svg.tabler-icon {
 .cost-3 { --cost: var(--cost-3); }
 .cost-4 { --cost: var(--cost-4); }
 .cost-5 { --cost: var(--cost-5); }
+.cost-7 { --cost: var(--cost-7); }
 
 /* ---------- text helpers ---------- */
 .muted { color: var(--text-muted); }

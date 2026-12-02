@@ -138,8 +138,8 @@ const FAQ_SECTIONS: FaqSection[] = [
         keywords: 'major minor top 4 trait champion board live round end',
         answer: (
           <>
-            <p><strong>Major checks</strong> ask for a trait or a champion on your final board, for example "Reach Top 4 with 7 Blossom active". They are checked at match end and need a Top 4 finish (a victory in Tocker's Trials). Only unlocked majors count; each Progressive Major Check Unlock opens one more.</p>
-            <p><strong>Minor checks</strong>, such as "Field a 2-Star Akali", "Have 5 Traits active" or "Reach level 8", are completed during the match as soon as the condition is met. They do not need a Top 4 finish.</p>
+            <p><strong>Major checks</strong> ask for a trait or a champion on your final board, for example "Reach Top 4 with 7 Ionic Spark active". They are checked at match end and need a Top 4 finish (a victory in Tocker's Trials). Only unlocked majors count; each Progressive Major Check Unlock opens one more.</p>
+            <p><strong>Minor checks</strong>, such as "Field a 2-Star Ezreal", "Have 5 Traits active" or "Reach level 8", are completed during the match as soon as the condition is met. They do not need a Top 4 finish.</p>
           </>
         ),
       },
@@ -163,9 +163,9 @@ const FAQ_SECTIONS: FaqSection[] = [
       {
         id: 'no-unlocks-hard-checks',
         question: 'Why do 3-Star checks for 4- and 5-cost champions never give unlocks?',
-        keywords: '3-star three star 4-cost 5-cost filler excluded hard',
+        keywords: '3-star three star 4-cost 5-cost 7-cost unlock filler excluded hard',
         answer: (
-          <p>They are very hard to get, so the generator never places an unlock you need there. They only hold one-time items, traps or nothing. You never have to chase them to progress.</p>
+          <p>They are very hard to get, so the generator never places an unlock you need there. They only hold one-time items, traps or nothing. You never have to chase them to progress. The same goes for the 2-Star checks of 7-cost champions, which you have to unlock in the match first; they have no 3-Star check.</p>
         ),
       },
       {

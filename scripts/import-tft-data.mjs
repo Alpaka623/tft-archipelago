@@ -4,6 +4,14 @@ import path from 'node:path'
 const DEFAULT_SOURCE_URL = 'https://raw.communitydragon.org/latest/cdragon/tft/en_us.json'
 const DEFAULT_OUTPUT_PATH = 'src/data/traits.json'
 
+// Since Set 19 the TFT data ships only with the standalone UE5 client, and CommunityDragon's
+// en_us.json stops at Set 18. `--source metatft` reads MetaTFT's per-set lookup instead and
+// cross-checks its shop champions against Riot's Data Dragon.
+const METATFT_SOURCE = 'metatft'
+const metaTftUrl = setNumber => `https://data.metatft.com/lookups/TFTSet${setNumber}_latest_en_us.json`
+const DDRAGON_VERSIONS_URL = 'https://ddragon.leagueoflegends.com/api/versions.json'
+const ddragonChampionUrl = version => `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/tft-champion.json`
+
 function parseArgs(argv) {
   const options = {
     sourceUrl: DEFAULT_SOURCE_URL,
@@ -189,47 +197,194 @@ function extractItemGrantedTraits(items, setNumber, traitDisplayNames) {
   return Object.fromEntries(Object.entries(output).sort(([left], [right]) => left.localeCompare(right)))
 }
 
-async function main() {
-  const options = parseArgs(process.argv.slice(2))
-  const response = await fetch(options.sourceUrl)
+async function fetchJson(url) {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`)
+  return response.json()
+}
 
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${options.sourceUrl}: ${response.status} ${response.statusText}`)
-  }
+function sortObject(object) {
+  return Object.fromEntries(Object.entries(object).sort(([left], [right]) => left.localeCompare(right)))
+}
 
-  const tftData = await response.json()
-  const { setNumber, selectedSet } = selectSet(tftData, options.setNumber)
-  const champions = extractChampionTraits(selectedSet.champions)
-  const championCosts = extractChampionCosts(selectedSet.champions)
-  const traitBreakpoints = extractTraitBreakpoints(selectedSet.traits)
+// CommunityDragon en_us.json (Sets up to 18)
+function readCommunityDragonSet(tftData, requestedSetNumber) {
+  const { setNumber, selectedSet } = selectSet(tftData, requestedSetNumber)
   const traitNames = extractTraitNames(selectedSet.traits)
   const championNames = extractChampionNames(selectedSet.champions)
-  const championAliases = extractChampionAliases(championNames)
-  const items = extractItemGrantedTraits(tftData.items, setNumber, new Set(Object.values(traitNames)))
+  return {
+    setNumber,
+    setName: selectedSet.name,
+    champions: extractChampionTraits(selectedSet.champions),
+    championCosts: extractChampionCosts(selectedSet.champions),
+    traitBreakpoints: extractTraitBreakpoints(selectedSet.traits),
+    traitNames,
+    championNames,
+    championAliases: extractChampionAliases(championNames),
+    items: extractItemGrantedTraits(tftData.items, setNumber, new Set(Object.values(traitNames))),
+  }
+}
+
+// Two shop champions with the same name (Set 19: K/DA Akali and True Damage Akali) get their
+// first trait appended, so check names stay unique: "Akali (K/DA)", "Akali (True Damage)"
+function buildMetaTftChampionNames(shopUnits) {
+  const countByName = new Map()
+  for (const unit of shopUnits) countByName.set(unit.name, (countByName.get(unit.name) ?? 0) + 1)
+
+  const output = {}
+  for (const unit of shopUnits) {
+    const name = normalizeTraitName(unit.name)
+    output[unit.apiName] = countByName.get(unit.name) > 1 ? `${name} (${normalizeTraitName(unit.traits[0])})` : name
+  }
+  return sortObject(output)
+}
+
+// Every id the client may write for a shop champion resolves to its apiName:
+// - its own asset names (DA_19_Ahri is also written as DA_Ahri19; DA_Rell19_3StarHorse, ...);
+// - non-shop forms with the same name or no name (Seraphine Rising Star/Superstar, Elise spider,
+//   Nidalee cougar, Shyvana dragon, DA_Rakan19_UniqueTraitHistoryOverride).
+// Units with another name (Bard's Meeps, Baron Nashor's instruments) stay separate.
+function buildMetaTftChampionAliases(units, shopUnits) {
+  const output = {}
+  const shopIds = new Set(shopUnits.map(unit => unit.apiName))
+  const add = (alias, apiName) => {
+    if (alias && alias !== apiName && !shopIds.has(alias)) output[alias] = apiName
+  }
+
+  for (const unit of shopUnits) {
+    for (const assetName of unit.assetNames ?? []) add(assetName, unit.apiName)
+  }
+
+  const shopUnitsByName = new Map()
+  for (const unit of shopUnits) {
+    shopUnitsByName.set(unit.name, [...(shopUnitsByName.get(unit.name) ?? []), unit])
+  }
+
+  for (const unit of units) {
+    if (unit?.shopUnit === true || !unit?.apiName) continue
+    const ids = [unit.apiName, ...(unit.assetNames ?? [])]
+    const sameName = unit.name ? shopUnitsByName.get(unit.name) ?? [] : []
+    const byPrefix = shopUnits.find(shopUnit => (
+      (!unit.name || unit.name === shopUnit.name) && ids.some(id => id.startsWith(`${shopUnit.apiName}_`))
+    ))
+    const base = byPrefix ?? (sameName.length === 1 ? sameName[0] : undefined)
+    if (!base) continue
+    for (const id of ids) add(id, base.apiName)
+  }
+
+  return sortObject(output)
+}
+
+// Traits whose only effect starts at 0 units (Set 19 Beach Pop) count as active with one unit
+function buildMetaTftTraits(traits, shopTraitNames) {
+  return traits.map((trait) => {
+    const effects = trait.effects ?? []
+    const onlyZero = effects.length > 0 && effects.every(effect => Number(effect?.minUnits) === 0)
+    if (!onlyZero || !shopTraitNames.has(normalizeTraitName(trait.name))) return trait
+    return { ...trait, effects: [{ minUnits: 1 }] }
+  })
+}
+
+// Emblems name their trait in associatedTraits. The item id is the apiName; the icon
+// T_Prodigy19_Emblem also yields DA_Prodigy19_Emblem for emblems with a placeholder apiName.
+function buildMetaTftItems(items, traitNames) {
+  const output = {}
+  for (const item of items ?? []) {
+    if (!/ Emblem$/.test(normalizeTraitName(item?.name))) continue
+    const traits = (item.associatedTraits ?? []).map(apiName => traitNames[apiName]).filter(Boolean)
+    if (traits.length !== 1) continue
+
+    const iconMatch = typeof item.icon === 'string' ? item.icon.match(/^T_(.+_Emblem)$/) : null
+    for (const alias of [item.apiName, iconMatch ? `DA_${iconMatch[1]}` : '']) {
+      if (alias) output[alias] = traits
+    }
+  }
+  return sortObject(output)
+}
+
+function readMetaTftSet(tftData, setNumber) {
+  const units = tftData.units ?? []
+  const shopUnits = units.filter(unit => unit?.shopUnit === true && unit.apiName && (unit.traits ?? []).length > 0)
+  const shopTraitNames = new Set(shopUnits.flatMap(unit => unit.traits.map(normalizeTraitName)))
+  const traits = buildMetaTftTraits(tftData.traits ?? [], shopTraitNames)
+  const traitNames = extractTraitNames(traits)
+
+  return {
+    setNumber,
+    setName: tftData._metadata?.setName ?? `Set ${setNumber}`,
+    release: tftData._metadata?.release,
+    champions: extractChampionTraits(shopUnits),
+    championCosts: extractChampionCosts(shopUnits),
+    traitBreakpoints: extractTraitBreakpoints(traits),
+    traitNames,
+    championNames: buildMetaTftChampionNames(shopUnits),
+    championAliases: buildMetaTftChampionAliases(units, shopUnits),
+    items: buildMetaTftItems(tftData.items, traitNames),
+    shopUnits,
+  }
+}
+
+// MetaTFT is unofficial: its shop champions must match Data Dragon's ids, names and costs
+async function verifyAgainstDataDragon(shopUnits) {
+  const [version] = await fetchJson(DDRAGON_VERSIONS_URL)
+  const ddragon = (await fetchJson(ddragonChampionUrl(version))).data ?? {}
+  const problems = []
+  const shopIds = new Set(shopUnits.map(unit => unit.apiName))
+
+  for (const id of Object.keys(ddragon)) {
+    if (!shopIds.has(id)) problems.push(`${id} is in Data Dragon only`)
+  }
+  for (const unit of shopUnits) {
+    const entry = ddragon[unit.apiName]
+    if (!entry) problems.push(`${unit.apiName} is in MetaTFT only`)
+    else if (entry.name !== unit.name || Number(entry.cost) !== Number(unit.cost)) {
+      problems.push(`${unit.apiName}: Data Dragon ${entry.name}/${entry.cost}, MetaTFT ${unit.name}/${unit.cost}`)
+    }
+  }
+
+  if (problems.length > 0) {
+    throw new Error(`MetaTFT does not match Data Dragon ${version}:\n${problems.join('\n')}`)
+  }
+  return version
+}
+
+async function main() {
+  const options = parseArgs(process.argv.slice(2))
+  const useMetaTft = options.sourceUrl === METATFT_SOURCE
+  if (useMetaTft && options.setNumber === null) throw new Error('--source metatft needs a set number')
+
+  const sourceUrl = useMetaTft ? metaTftUrl(options.setNumber) : options.sourceUrl
+  const tftData = await fetchJson(sourceUrl)
+  const data = useMetaTft ? readMetaTftSet(tftData, options.setNumber) : readCommunityDragonSet(tftData, options.setNumber)
+  const ddragonVersion = useMetaTft ? await verifyAgainstDataDragon(data.shopUnits) : undefined
 
   const output = {
     metadata: {
-      source: options.sourceUrl,
-      setNumber,
-      setName: selectedSet.name,
-      championCount: Object.keys(champions).length,
-      championCostCount: Object.keys(championCosts).length,
-      traitBreakpointCount: Object.keys(traitBreakpoints).length,
-      itemAliasCount: Object.keys(items).length,
+      source: sourceUrl,
+      ...(data.release ? { release: data.release } : {}),
+      ...(ddragonVersion ? { verifiedWithDataDragon: ddragonVersion } : {}),
+      setNumber: data.setNumber,
+      setName: data.setName,
+      championCount: Object.keys(data.champions).length,
+      championCostCount: Object.keys(data.championCosts).length,
+      traitBreakpointCount: Object.keys(data.traitBreakpoints).length,
+      itemAliasCount: Object.keys(data.items).length,
     },
-    champions,
-    championCosts,
-    traitBreakpoints,
-    traitNames,
-    championNames,
-    championAliases,
-    items,
+    champions: data.champions,
+    championCosts: data.championCosts,
+    traitBreakpoints: data.traitBreakpoints,
+    traitNames: data.traitNames,
+    championNames: data.championNames,
+    championAliases: data.championAliases,
+    items: data.items,
   }
 
   await mkdir(path.dirname(options.outputPath), { recursive: true })
   await writeFile(options.outputPath, `${JSON.stringify(output, null, 2)}\n`, 'utf8')
 
-  console.log(`Imported TFT set ${setNumber} (${selectedSet.name})`)
+  console.log(`Imported TFT set ${data.setNumber} (${data.setName}) from ${sourceUrl}`)
+  if (ddragonVersion) console.log(`Shop champions match Data Dragon ${ddragonVersion}`)
+  console.log(`Champion aliases: ${Object.keys(data.championAliases).length}`)
   console.log(`Champions with traits: ${output.metadata.championCount}`)
   console.log(`Champions with costs: ${output.metadata.championCostCount}`)
   console.log(`Traits with breakpoints: ${output.metadata.traitBreakpointCount}`)
