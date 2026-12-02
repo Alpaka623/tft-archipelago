@@ -3,7 +3,7 @@
 import json
 
 CATALOG_SET = 19
-CATALOG_SIGNATURE = "c83485b8e66d45eb"
+CATALOG_SIGNATURE = "193296cc03e6a61e"
 
 LOCATION_CATALOG = json.loads(r'''[
  {

@@ -112,9 +112,12 @@ function buildCatalog(traitsData) {
   })
 }
 
-// Any change to an id, name or condition changes the signature
+// Only what a seed depends on: which check an id means and whether it counts as a major.
+// Generation-only flags (fillerOnly) and condition details can change without breaking seeds;
+// a changed breakpoint or champion also changes the name.
 function signCatalog(catalog) {
-  return createHash('sha256').update(JSON.stringify(catalog)).digest('hex').slice(0, 16)
+  const identity = catalog.map(entry => [entry.id, entry.name, entry.category])
+  return createHash('sha256').update(JSON.stringify(identity)).digest('hex').slice(0, 16)
 }
 
 function toPython(catalog, metadata, signature) {

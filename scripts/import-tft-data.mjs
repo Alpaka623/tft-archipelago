@@ -383,7 +383,9 @@ async function main() {
       ...(ddragonVersion ? { verifiedWithDataDragon: ddragonVersion } : {}),
       setNumber: data.setNumber,
       setName: data.setName,
-      championCount: Object.keys(data.champions).length,
+      // Shop champions only; form entries such as DA_Sona19_Pentakill are counted apart
+      championCount: Object.keys(data.championNames).length,
+      championFormCount: Object.keys(data.champions).filter(id => data.championNames[id] === undefined).length,
       championCostCount: Object.keys(data.championCosts).length,
       traitBreakpointCount: Object.keys(data.traitBreakpoints).length,
       itemAliasCount: Object.keys(data.items).length,
@@ -403,7 +405,7 @@ async function main() {
   console.log(`Imported TFT set ${data.setNumber} (${data.setName}) from ${sourceUrl}`)
   if (ddragonVersion) console.log(`Shop champions match Data Dragon ${ddragonVersion}`)
   console.log(`Champion aliases: ${Object.keys(data.championAliases).length}`)
-  console.log(`Champions with traits: ${output.metadata.championCount}`)
+  console.log(`Champions with traits: ${output.metadata.championCount} (+${output.metadata.championFormCount} forms)`)
   console.log(`Champions with costs: ${output.metadata.championCostCount}`)
   console.log(`Traits with breakpoints: ${output.metadata.traitBreakpointCount}`)
   console.log(`Trait-granting item aliases: ${output.metadata.itemAliasCount}`)

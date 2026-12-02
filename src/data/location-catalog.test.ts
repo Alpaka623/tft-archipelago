@@ -9,7 +9,8 @@ describe('location catalog', () => {
   const costs = traitsData.championCosts as Record<string, number>
 
   it('ships the signature of exactly this catalog', () => {
-    const signature = createHash('sha256').update(JSON.stringify(catalog)).digest('hex').slice(0, 16)
+    const identity = catalog.map(entry => [entry.id, entry.name, entry.category])
+    const signature = createHash('sha256').update(JSON.stringify(identity)).digest('hex').slice(0, 16)
     expect(catalogMeta).toEqual({ setNumber: traitsData.metadata.setNumber, locationCount: catalog.length, signature })
   })
 

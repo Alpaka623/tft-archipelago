@@ -4,7 +4,8 @@
 
 - Teamfight Tactics on Windows, through the Riot client
 - [The TFT Archipelago app](https://github.com/Alpaka623/tft-archipelago-releases/releases/latest)
-  (`TFT-Archipelago-Setup-<version>.exe`)
+  (`TFT-Archipelago-Setup-<version>.exe`), version 0.5.13 or newer for multiworlds from this APWorld (Set 19).
+  Older apps track Set 18 checks under the same location ids and would send the wrong checks.
 - [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases) 0.6.5 or newer, for whoever generates
   the multiworld
 

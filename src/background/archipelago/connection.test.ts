@@ -129,7 +129,7 @@ describe('Archipelago connection lifecycle', () => {
   })
 
   it('refuses a seed from an older APWorld without sending checks or reconnecting', async () => {
-    mocks.login.mockImplementation(async () => {
+    mocks.login.mockImplementationOnce(async () => {
       mocks.authenticated = true
       return { goal_checks: 10, trust_mode: false }
     })
