@@ -152,4 +152,11 @@ describe('Archipelago connection lifecycle', () => {
     await expect(connection.connect({ hostname: 'archipelago.gg', port: 38281, slotName: 'Player', password: '' }))
       .rejects.toThrow(`generated for TFT Set 18, but this app tracks Set ${catalogMeta.setNumber}`)
   })
+
+  it('names both catalog signatures when the seed has the same set but another catalog', async () => {
+    mocks.login.mockImplementationOnce(async () => ({ catalog_signature: '0000000000000000', catalog_set: catalogMeta.setNumber }))
+
+    await expect(connection.connect({ hostname: 'archipelago.gg', port: 38281, slotName: 'Player', password: '' }))
+      .rejects.toThrow(`seed catalog 0000000000000000, app catalog ${catalogMeta.signature}`)
+  })
 })

@@ -20,5 +20,6 @@ export function getCatalogMismatch(slotData: Record<string, unknown>): string | 
   if (typeof seedSet === 'number' && seedSet !== CATALOG_SET) {
     return `This multiworld was generated for TFT Set ${seedSet}, but this app tracks Set ${CATALOG_SET}. ${fix}`
   }
-  return `This multiworld's checks do not match this app (another TFT Archipelago APWorld version). ${fix}`
+  // Both signatures, because two builds of one APWorld version can still differ
+  return `This multiworld's checks do not match this app (seed catalog ${signature}, app catalog ${CATALOG_SIGNATURE}). It was generated with another TFT Archipelago APWorld build. ${fix}`
 }

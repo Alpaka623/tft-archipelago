@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import catalog from './location-catalog.json'
 import catalogMeta from './location-catalog-meta.json'
@@ -12,6 +13,13 @@ describe('location catalog', () => {
     const identity = catalog.map(entry => [entry.id, entry.name, entry.category])
     const signature = createHash('sha256').update(JSON.stringify(identity)).digest('hex').slice(0, 16)
     expect(catalogMeta).toEqual({ setNumber: traitsData.metadata.setNumber, locationCount: catalog.length, signature })
+  })
+
+  it('lets the APWorld send the signature and set this app expects', () => {
+    // A stale location_catalog.py would make the app refuse every seed from the APWorld
+    const python = readFileSync(new URL('../../worlds/tft_archipelago/location_catalog.py', import.meta.url), 'utf8')
+    expect(python).toMatch(new RegExp(`^CATALOG_SIGNATURE = "${catalogMeta.signature}"\r?$`, 'm'))
+    expect(python).toMatch(new RegExp(`^CATALOG_SET = ${catalogMeta.setNumber}\r?$`, 'm'))
   })
 
   it('has unique ids and names', () => {
