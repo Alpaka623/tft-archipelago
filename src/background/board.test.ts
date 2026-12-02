@@ -147,6 +147,21 @@ describe('Set 19 champion forms, ids and traits', () => {
     expect(isLocationCheckSatisfiedByClientResult(check({ type: 'trait', trait: 'Ionic Spark', minimumActive: 4 }), result)).toBe(true)
   })
 
+  it('counts the band Sona features as that band\'s trait', () => {
+    const result = clientResult([
+      { championId: 'DA_Sona19_Pentakill' },
+      { championId: 'DA_Gnar19' },
+      { championId: 'DA_Karthus19' },
+      { championId: 'DA_Olaf19' },
+      { championId: 'DA_Viego19' },
+    ])
+
+    expect(result.traits.find(entry => entry.name === 'Pentakill')?.numUnits).toBe(5)
+    expect(result.traits.find(entry => entry.name === 'Producer')?.numUnits).toBe(1)
+    expect(isLocationCheckSatisfiedByClientResult(check({ type: 'trait', trait: 'Pentakill', minimumActive: 5 }), result)).toBe(true)
+    expect(isLocationCheckSatisfiedByClientResult(check({ type: 'champion', championId: 'DA_Sona19', minimumStarLevel: 1 }), result)).toBe(true)
+  })
+
   it('treats Beach Pop as active with one champion', () => {
     const traits = computeClientBoardTraits([{ championId: 'DA_Ashe19', itemIds: [] }])
     expect(traits.find(entry => entry.name === 'Beach Pop')).toMatchObject({ numUnits: 1, tierCurrent: 1 })

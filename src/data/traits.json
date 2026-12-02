@@ -5,7 +5,7 @@
     "verifiedWithDataDragon": "16.23.1",
     "setNumber": 19,
     "setName": "Set 19",
-    "championCount": 94,
+    "championCount": 99,
     "championCostCount": 94,
     "traitBreakpointCount": 49,
     "itemAliasCount": 28
@@ -288,6 +288,31 @@
     "DA_Sona19": [
       "Collab",
       "Producer"
+    ],
+    "DA_Sona19_Heartsteel": [
+      "Collab",
+      "Heartsteel",
+      "Producer"
+    ],
+    "DA_Sona19_IonicSpark": [
+      "Collab",
+      "Ionic Spark",
+      "Producer"
+    ],
+    "DA_Sona19_KDA": [
+      "Collab",
+      "K/DA",
+      "Producer"
+    ],
+    "DA_Sona19_Pentakill": [
+      "Collab",
+      "Pentakill",
+      "Producer"
+    ],
+    "DA_Sona19_TrueDamage": [
+      "Collab",
+      "Producer",
+      "True Damage"
     ],
     "DA_Swain19": [
       "Arcanist",

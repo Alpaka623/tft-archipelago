@@ -5,6 +5,7 @@ from Options import OptionGroup
 from worlds.AutoWorld import WebWorld, World
 
 from .items import BONUS_ITEM_WEIGHTS, ITEM_NAME_TO_ID, ITEM_TABLE, TRAP_ITEM_WEIGHTS, build_full_item_pool
+from .location_catalog import CATALOG_SET, CATALOG_SIGNATURE
 from .locations import LOCATION_NAME_TO_ID, LOCATION_TABLE, MAJOR_LOCATION_TABLE
 from .options import (
     BonusItemShare,
@@ -130,6 +131,9 @@ class TFTArchipelagoWorld(World):
 
     def fill_slot_data(self) -> Dict[str, Any]:
         return {
+            # The app refuses a seed whose catalog differs: a new set reuses the location ids
+            "catalog_set": CATALOG_SET,
+            "catalog_signature": CATALOG_SIGNATURE,
             "goal_checks": int(self.options.goal_checks.value),
             "starting_major_checks": int(self.options.starting_major_checks.value),
             "bonus_item_share": int(self.options.bonus_item_share.value),

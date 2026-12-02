@@ -15,6 +15,7 @@ import {
   majorLocationIds,
   slot,
 } from '../state'
+import { getCatalogMismatch } from './catalog-guard'
 import { flushPendingChecks, loadCompletedMajors, maybeReportGoal } from './checks'
 import {
   consumeItemNotificationSuppression,
@@ -132,6 +133,14 @@ async function login(): Promise<void> {
     AP_GAME_NAME,
     { password: settings.password },
   ) as TftSlotData
+  const catalogMismatch = getCatalogMismatch(slotData)
+  if (catalogMismatch) {
+    // No reconnect loop and no pending checks sent into a seed with other location ids
+    hasConnectedSuccessfully = false
+    clearReconnectTimer()
+    client.socket.disconnect()
+    throw new Error(catalogMismatch)
+  }
   applySlotData(slotData)
   await loadBonusUsage().catch(error => console.warn('Failed to load bonus item usage:', error))
   await loadCompletedMajors().catch(error => console.warn('Failed to load completed majors:', error))

@@ -1,10 +1,17 @@
+import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import catalog from './location-catalog.json'
+import catalogMeta from './location-catalog-meta.json'
 import traitsData from './traits.json'
 
 // Rules from scripts/generate-locations.mjs, checked against the generated catalog
 describe('location catalog', () => {
   const costs = traitsData.championCosts as Record<string, number>
+
+  it('ships the signature of exactly this catalog', () => {
+    const signature = createHash('sha256').update(JSON.stringify(catalog)).digest('hex').slice(0, 16)
+    expect(catalogMeta).toEqual({ setNumber: traitsData.metadata.setNumber, locationCount: catalog.length, signature })
+  })
 
   it('has unique ids and names', () => {
     expect(new Set(catalog.map(entry => entry.id)).size).toBe(catalog.length)
@@ -40,7 +47,9 @@ describe('location catalog', () => {
       expect(majorTraits).not.toContain('Collab')
     }
     for (const entry of catalog.filter(check => check.category === 'major' && check.condition.type === 'trait')) {
-      const champions = Object.values(traitsData.champions as Record<string, string[]>)
+      // Shop champions only: form entries such as DA_Sona19_Pentakill are no extra champions
+      const champions = Object.keys(traitsData.championNames)
+        .map(championId => (traitsData.champions as Record<string, string[]>)[championId] ?? [])
         .filter(traits => traits.includes(entry.condition.trait!))
       expect(champions.length).toBeGreaterThanOrEqual(entry.condition.minimumActive!)
     }

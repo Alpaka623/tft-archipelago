@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import catalogMeta from '../../data/location-catalog-meta.json'
 
 type Handler = (...args: unknown[]) => void
 
@@ -20,6 +21,7 @@ const mocks = vi.hoisted(() => {
     emit,
     authenticated: false,
     login: vi.fn(),
+    disconnect: vi.fn(),
     loadBonusUsage: vi.fn().mockResolvedValue(undefined),
     loadCompletedMajors: vi.fn().mockResolvedValue(undefined),
     flushPendingChecks: vi.fn(),
@@ -29,7 +31,7 @@ const mocks = vi.hoisted(() => {
         return mocks.authenticated
       },
       login: (...args: unknown[]) => mocks.login(...args),
-      socket: { on: on(socketHandlers) },
+      socket: { on: on(socketHandlers), disconnect: () => mocks.disconnect() },
       items: { on: on(itemHandlers), received: [] },
       messages: { on: on(messageHandlers) },
       room: { on: on(roomHandlers), checkedLocations: [], missingLocations: [] },
@@ -85,7 +87,7 @@ describe('Archipelago connection lifecycle', () => {
   it('retries reconnecting with backoff when the first reconnect attempt fails', async () => {
     mocks.login.mockImplementationOnce(async () => {
       mocks.authenticated = true
-      return { goal_checks: 10, trust_mode: false }
+      return { catalog_signature: catalogMeta.signature, goal_checks: 10, trust_mode: false }
     })
 
     await connection.connect({ hostname: 'archipelago.gg', port: 38281, slotName: 'Player', password: '' })
@@ -97,7 +99,7 @@ describe('Archipelago connection lifecycle', () => {
       .mockRejectedValueOnce(new Error('temporary outage'))
       .mockImplementationOnce(async () => {
         mocks.authenticated = true
-        return { goal_checks: 10, trust_mode: false }
+        return { catalog_signature: catalogMeta.signature, goal_checks: 10, trust_mode: false }
       })
 
     mocks.emit(mocks.socketHandlers, 'disconnected')
@@ -116,7 +118,7 @@ describe('Archipelago connection lifecycle', () => {
       // Archipelago emits itemsReceived before login() resolves with slotData
       mocks.emit(mocks.itemHandlers, 'itemsReceived', [])
       mocks.authenticated = true
-      return { goal_checks: 10, trust_mode: true }
+      return { catalog_signature: catalogMeta.signature, goal_checks: 10, trust_mode: true }
     })
 
     await connection.connect({ hostname: 'archipelago.gg', port: 38281, slotName: 'Player', password: '' })
@@ -124,5 +126,30 @@ describe('Archipelago connection lifecycle', () => {
     expect(state.slot.trustMode).toBe(true)
     expect(state.run.isValid).toBe(true)
     expect(mocks.loadBonusUsage).toHaveBeenCalledTimes(1)
+  })
+
+  it('refuses a seed from an older APWorld without sending checks or reconnecting', async () => {
+    mocks.login.mockImplementation(async () => {
+      mocks.authenticated = true
+      return { goal_checks: 10, trust_mode: false }
+    })
+
+    await expect(connection.connect({ hostname: 'archipelago.gg', port: 38281, slotName: 'Player', password: '' }))
+      .rejects.toThrow(/older TFT Archipelago APWorld/)
+    expect(mocks.disconnect).toHaveBeenCalledTimes(1)
+    expect(mocks.flushPendingChecks).not.toHaveBeenCalled()
+    expect(state.connection.error).toContain(`This app tracks Set ${catalogMeta.setNumber}`)
+
+    mocks.authenticated = false
+    mocks.emit(mocks.socketHandlers, 'disconnected')
+    await vi.advanceTimersByTimeAsync(60000)
+    expect(mocks.login).toHaveBeenCalledTimes(1)
+  })
+
+  it('names both sets when the seed was generated for another set', async () => {
+    mocks.login.mockImplementationOnce(async () => ({ catalog_signature: '0000000000000000', catalog_set: 18 }))
+
+    await expect(connection.connect({ hostname: 'archipelago.gg', port: 38281, slotName: 'Player', password: '' }))
+      .rejects.toThrow(`generated for TFT Set 18, but this app tracks Set ${catalogMeta.setNumber}`)
   })
 })

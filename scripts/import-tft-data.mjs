@@ -302,6 +302,24 @@ function buildMetaTftItems(items, traitNames) {
   return sortObject(output)
 }
 
+// Forms named <apiName>_<Trait> gain that trait on top of the base traits. Set 19 Sona (Producer):
+// "choose a band to feature, gaining their trait" -> DA_Sona19_Pentakill counts as Pentakill.
+// board.ts reads these form entries before falling back to the canonical champion.
+function buildMetaTftFormTraits(shopUnits, traitNames, setNumber) {
+  const output = {}
+  for (const unit of shopUnits) {
+    const baseTraits = unit.traits.map(normalizeTraitName)
+    for (const assetName of unit.assetNames ?? []) {
+      if (!assetName.startsWith(`${unit.apiName}_`)) continue
+      const suffix = assetName.slice(unit.apiName.length + 1)
+      const formTrait = traitNames[`DA_${suffix}${setNumber}`]
+      if (!formTrait || baseTraits.includes(formTrait)) continue
+      output[assetName] = [...baseTraits, formTrait].sort((left, right) => left.localeCompare(right))
+    }
+  }
+  return output
+}
+
 function readMetaTftSet(tftData, setNumber) {
   const units = tftData.units ?? []
   const shopUnits = units.filter(unit => unit?.shopUnit === true && unit.apiName && (unit.traits ?? []).length > 0)
@@ -313,7 +331,7 @@ function readMetaTftSet(tftData, setNumber) {
     setNumber,
     setName: tftData._metadata?.setName ?? `Set ${setNumber}`,
     release: tftData._metadata?.release,
-    champions: extractChampionTraits(shopUnits),
+    champions: sortObject({ ...extractChampionTraits(shopUnits), ...buildMetaTftFormTraits(shopUnits, traitNames, setNumber) }),
     championCosts: extractChampionCosts(shopUnits),
     traitBreakpoints: extractTraitBreakpoints(traits),
     traitNames,

@@ -2,6 +2,9 @@
 # Set 19: 234 locations
 import json
 
+CATALOG_SET = 19
+CATALOG_SIGNATURE = "c83485b8e66d45eb"
+
 LOCATION_CATALOG = json.loads(r'''[
  {
   "id": 7431000,

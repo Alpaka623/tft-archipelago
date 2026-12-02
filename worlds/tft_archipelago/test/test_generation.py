@@ -43,6 +43,8 @@ class TestDefaultOptions(TFTArchipelagoTestBase):
 
     def test_slot_data_matches_options(self) -> None:
         slot_data = self.world.fill_slot_data()
+        self.assertRegex(slot_data["catalog_signature"], r"^[0-9a-f]{16}$")
+        self.assertGreater(slot_data["catalog_set"], 0)
         self.assertEqual(slot_data["goal_checks"], self.world.options.goal_checks.value)
         self.assertIs(slot_data["trust_mode"], False)
         starting_ids = slot_data["starting_major_location_ids"]
