@@ -26,6 +26,7 @@ export const GLYPH_GRID_HEIGHT = 14
 const MIN_GLYPH_WIDTH = 2
 const MIN_GLYPH_HEIGHT_RATIO = 0.4
 const MIN_THIN_GLYPH_HEIGHT_RATIO = 0.75
+const MIN_LINE_OVERLAP_RATIO = 0.5
 const DIGIT_MATCH_MIN_SCORE = 0.8
 
 export function toGray(pixels: PixelData): GrayImage {
@@ -157,7 +158,11 @@ function findGlyphBounds(mask: Uint8Array, width: number, height: number): Glyph
   const isThin = (glyph: GlyphBounds) => glyph.x1 - glyph.x0 + 1 < MIN_GLYPH_WIDTH
   const tallest = Math.max(0, ...glyphs.filter(glyph => !isThin(glyph)).map(heightOf))
   if (tallest === 0) return []
-  return glyphs.filter(glyph => heightOf(glyph) >= tallest * (isThin(glyph) ? MIN_THIN_GLYPH_HEIGHT_RATIO : MIN_GLYPH_HEIGHT_RATIO))
+  // Ink beside the text line is no glyph: below 1080p the tip of the streak flame next to the gold
+  // reaches into the gold region above the digits (measured at 1280x720 and 1600x900)
+  const line = glyphs.find(glyph => !isThin(glyph) && heightOf(glyph) === tallest)!
+  const isOnLine = (glyph: GlyphBounds) => Math.min(glyph.y1, line.y1) - Math.max(glyph.y0, line.y0) + 1 >= heightOf(glyph) * MIN_LINE_OVERLAP_RATIO
+  return glyphs.filter(glyph => isOnLine(glyph) && heightOf(glyph) >= tallest * (isThin(glyph) ? MIN_THIN_GLYPH_HEIGHT_RATIO : MIN_GLYPH_HEIGHT_RATIO))
 }
 
 function toGrid(mask: Uint8Array, width: number, bounds: GlyphBounds): GlyphGrid {

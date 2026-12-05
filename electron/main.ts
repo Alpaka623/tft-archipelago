@@ -77,11 +77,13 @@ function startApp(): void {
   )
   discordPresence.start()
 
+  const clickForwarder = new ClickForwarder(game, windows)
   const bridgeContext = {
     windows,
     game,
     lcuClient: new LcuClient(config.riotClientInstallDirs),
     discordPresence,
+    clickForwarder,
     getAppUpdater: () => appUpdater,
   }
   ipcMain.handle(BRIDGE_INVOKE_CHANNEL, (event, request: BridgeRequest) => (
@@ -90,7 +92,7 @@ function startApp(): void {
 
   pollGame(game, windows)
   setInterval(() => pollGame(game, windows), GAME_POLL_INTERVAL_MS)
-  new ClickForwarder(game, windows).start()
+  clickForwarder.start()
 
   // The background controller opens the desktop tracker and everything else
   windows.create(BACKGROUND_WINDOW_ID)

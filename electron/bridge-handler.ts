@@ -4,6 +4,7 @@ import path from 'node:path'
 import { app, desktopCapturer, dialog, screen, shell, type BrowserWindow } from 'electron'
 import type { BridgeRequest } from '../src/platform/bridge'
 import { isHttpsUrl, type SaveDownloadRequest } from '../src/platform/types'
+import type { ClickForwarder } from './click-forwarder'
 import type { DiscordPresence } from './discord-presence'
 import type { GameTracker } from './game-tracker'
 import type { LcuClient } from './lcu-client'
@@ -16,6 +17,7 @@ export interface BridgeContext {
   game: GameTracker
   lcuClient: LcuClient | null
   discordPresence: DiscordPresence
+  clickForwarder: ClickForwarder
   getAppUpdater(): AppUpdater | null
 }
 
@@ -229,6 +231,8 @@ export async function handleBridgeRequest(
       }
       return game.monitor?.getCaptureGeometry() ?? null
     }
+    case 'getLastMousePress':
+      return context.clickForwarder.getLastPress()
     case 'clientApiGet':
       return context.lcuClient?.get(request.apiPath) ?? null
     case 'saveDownload':

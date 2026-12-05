@@ -162,6 +162,24 @@ describe('Set 19 champion forms, ids and traits', () => {
     expect(isLocationCheckSatisfiedByClientResult(check({ type: 'champion', championId: 'DA_Sona19', minimumStarLevel: 1 }), result)).toBe(true)
   })
 
+  it('counts an emblem once per champion, also on the Rakan clones that copy it', () => {
+    // Boy Band: the clones copy Rakan's Emblem items and appear as further DA_Rakan19 units
+    const rakanWithClones = computeClientBoardTraits([
+      { championId: 'DA_Rakan19', itemIds: ['DA_Manager19_Emblem'] },
+      { championId: 'DA_Rakan19', itemIds: ['DA_Manager19_Emblem'] },
+      { championId: 'DA_Rakan19', itemIds: ['DA_Manager19_Emblem'] },
+    ])
+    expect(rakanWithClones.find(entry => entry.name === 'Manager')?.numUnits).toBe(1)
+
+    // Two different champions with the emblem still count twice, and a Manager already counts once
+    const twoChampions = computeClientBoardTraits([
+      { championId: 'DA_Rakan19', itemIds: ['DA_Manager19_Emblem'] },
+      { championId: 'DA_Kobuko19', itemIds: ['DA_Manager19_Emblem'] },
+      { championId: 'DA_Leona19', itemIds: ['DA_Manager19_Emblem'] },
+    ])
+    expect(twoChampions.find(entry => entry.name === 'Manager')?.numUnits).toBe(3)
+  })
+
   it('treats Beach Pop as active with one champion', () => {
     const traits = computeClientBoardTraits([{ championId: 'DA_Ashe19', itemIds: [] }])
     expect(traits.find(entry => entry.name === 'Beach Pop')).toMatchObject({ numUnits: 1, tierCurrent: 1 })

@@ -22,11 +22,12 @@ export const BLOCKER_DEFS: BlockerDef[] = [
   { windowName: 'shop_slot_5_blocker',        refX: 858,  refY: 618, refW: 127, refH: 95  },
   { windowName: 'reroll_button_blocker',      refX: 457,  refY: 957, refW: 88,  refH: 86  },
   { windowName: 'xp_button_blocker',          refX: 1461, refY: 957, refW: 88,  refH: 86  },
-  { windowName: 'augment_slot_left_blocker',  refX: 370,  refY: 280, refW: 380, refH: 500 },
-  { windowName: 'augment_slot_right_blocker', refX: 1170, refY: 280, refW: 380, refH: 500 },
-  { windowName: 'augment_reroll_1_blocker',   refX: 585,  refY: 770, refW: 36,  refH: 36  },
-  { windowName: 'augment_reroll_2_blocker',   refX: 950,  refY: 770, refW: 36,  refH: 36  },
-  { windowName: 'augment_reroll_3_blocker',   refX: 1315, refY: 770, refW: 36,  refH: 36  },
+  // Augment screen, Set 19: the 2560x1440 bundled rects scaled by 0.75
+  { windowName: 'augment_slot_left_blocker',  refX: 365,  refY: 251, refW: 373, refH: 587 },
+  { windowName: 'augment_slot_right_blocker', refX: 1188, refY: 254, refW: 367, refH: 580 },
+  { windowName: 'augment_reroll_1_blocker',   refX: 476,  refY: 860, refW: 108, refH: 50  },
+  { windowName: 'augment_reroll_2_blocker',   refX: 906,  refY: 860, refW: 108, refH: 50  },
+  { windowName: 'augment_reroll_3_blocker',   refX: 1337, refY: 860, refW: 108, refH: 50  },
 ]
 
 const REFERENCE_WIDTH = 1920
@@ -138,6 +139,51 @@ export function cloneBlockerProfile(profile: Record<string, BlockerRect>): Recor
   return Object.fromEntries(
     Object.entries(profile).map(([key, rect]) => [key, { ...rect }]),
   )
+}
+
+// Positions a game update made wrong, at 2560x1440 (old and current). Files saved before only
+// differences were written hold copies of the old positions, at every resolution the player saved
+// (scaled from these by the HUD alignment, so not exact). A saved rect at the old position is
+// dropped so the current default applies; one the player placed elsewhere is theirs and stays.
+// Set 19 moved the augment reroll buttons down.
+const RETIRED_POSITIONS_PROFILE = { width: 2560, height: 1440 }
+const RETIRED_POSITIONS: Record<string, { retired: BlockerRect; current: BlockerRect }> = {
+  augment_reroll_1_blocker: { retired: { x: 665, y: 1109, w: 141, h: 77 }, current: { x: 634, y: 1146, w: 144, h: 66 } },
+  augment_reroll_2_blocker: { retired: { x: 1210, y: 1109, w: 138, h: 72 }, current: { x: 1208, y: 1146, w: 144, h: 66 } },
+  augment_reroll_3_blocker: { retired: { x: 1756, y: 1111, w: 139, h: 72 }, current: { x: 1782, y: 1146, w: 144, h: 66 } },
+}
+
+function parseProfileKey(profileKey: string): { width: number; height: number } | null {
+  const match = /^(\d+)x(\d+)$/.exec(profileKey)
+  return match ? { width: Number(match[1]), height: Number(match[2]) } : null
+}
+
+// TFT scales its HUD with the client height and centers it horizontally (also on 16:10 and ultrawide)
+function scaleFromRetiredProfile(rect: BlockerRect, width: number, height: number): BlockerRect {
+  const scale = height / RETIRED_POSITIONS_PROFILE.height
+  return {
+    x: Math.round(width / 2 + (rect.x - RETIRED_POSITIONS_PROFILE.width / 2) * scale),
+    y: Math.round(rect.y * scale),
+    w: Math.round(rect.w * scale),
+    h: Math.round(rect.h * scale),
+  }
+}
+
+export function dropRetiredDefaultRects(config: BlockerConfigV3): BlockerConfigV3 {
+  const profiles: BlockerProfiles = {}
+  for (const [profileKey, profile] of Object.entries(config.profiles)) {
+    const size = parseProfileKey(profileKey)
+    profiles[profileKey] = Object.fromEntries(
+      Object.entries(profile).filter(([name, rect]) => {
+        const positions = RETIRED_POSITIONS[name]
+        if (!positions || !size) return true
+        const retired = scaleFromRetiredProfile(positions.retired, size.width, size.height)
+        const current = scaleFromRetiredProfile(positions.current, size.width, size.height)
+        return !(rectsAgree(rect, retired) && !rectsAgree(rect, current))
+      }),
+    )
+  }
+  return { version: 3, profiles }
 }
 
 export function mergeBlockerConfigs(base: BlockerConfigV3, override: BlockerConfigV3): BlockerConfigV3 {

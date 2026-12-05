@@ -277,6 +277,57 @@ function fallbackTransform(group: HudGroup, client: Rect, scale: number, source:
 // `trusted`: groups already confirmed by an anchor in the current match. Carried-over groups keep
 // source 'anchor' only for those; anything else carried over is 'cached' and must be confirmed again,
 // because the HUD can sit elsewhere in another game mode or window state at the same resolution.
+// buildAlignment snaps a scale within HEIGHT_SCALE_SNAP of the height scale but keeps the match
+// position, which the search found for its own scale. On 1920x1200 windowed, buy_xp matched at 0.873
+// instead of 0.833 and put the bottom HUD 2 px high; the shop reference then missed and the shop
+// counted as hidden. Such matches are placed again at the height scale, within REFINE_RADIUS.
+// The label size can be further off: on 1600x900 buy_xp matched at 0.66-0.68 instead of 0.625 and
+// put the bottom HUD 70 px high. The distance between buy_xp and reroll_label does not depend on
+// how the label text is drawn, so when it agrees with the height scale both are placed again too.
+const REFINE_RADIUS = 4
+const BOTTOM_ANCHOR_NAMES = new Set(['buy_xp', 'reroll_label'])
+
+function isHeightScale(scale: number, heightScale: number): boolean {
+  return Math.abs(scale / heightScale - 1) <= HEIGHT_SCALE_SNAP
+}
+
+// Scale from the vertical distance between the two bottom anchors, or null without both
+function bottomDistanceScale(matches: AnchorMatch[]): number | null {
+  const found = (name: string) => matches.find(match => match.name === name && match.score >= ANCHOR_MIN_SCORE)
+  const buyXp = found('buy_xp')
+  const rerollLabel = found('reroll_label')
+  if (!buyXp || !rerollLabel) return null
+  return (rerollLabel.y - buyXp.y) / (REFERENCE_ANCHOR_RECTS.reroll_label.y - REFERENCE_ANCHOR_RECTS.buy_xp.y)
+}
+
+export function refineMatchesAtHeightScale(frameGray: GrayImage, matches: AnchorMatch[], clientHeight: number): AnchorMatch[] {
+  const heightScale = clientHeight / REFERENCE_HEIGHT
+  const distanceScale = bottomDistanceScale(matches)
+  const bottomAtHeightScale = distanceScale !== null && isHeightScale(distanceScale, heightScale)
+  return matches.map((match) => {
+    if (match.score < ANCHOR_MIN_SCORE || match.scale === heightScale) return match
+    const placedByDistance = bottomAtHeightScale && BOTTOM_ANCHOR_NAMES.has(match.name)
+    if (!placedByDistance && !isHeightScale(match.scale, heightScale)) return match
+    const anchor = REFERENCE_ANCHOR_RECTS[match.name]
+    const width = Math.max(4, Math.round(anchor.w * heightScale))
+    const height = Math.max(4, Math.round(anchor.h * heightScale))
+    const template = prepareTemplate(resample({ values: Float32Array.from(anchor.gray), width: anchor.w, height: anchor.h }, { x: 0, y: 0, w: anchor.w, h: anchor.h }, width, height))
+    if (!template) return match
+
+    let best = { score: -1, x: 0, y: 0 }
+    for (let dy = -REFINE_RADIUS; dy <= REFINE_RADIUS; dy++) {
+      for (let dx = -REFINE_RADIUS; dx <= REFINE_RADIUS; dx++) {
+        const left = Math.round(match.x) + dx
+        const top = Math.round(match.y) + dy
+        if (left < 0 || top < 0 || left + width > frameGray.width || top + height > frameGray.height) continue
+        const score = correlationAt(frameGray, template, left, top)
+        if (score > best.score) best = { score, x: left, y: top }
+      }
+    }
+    return best.score >= ANCHOR_MIN_SCORE ? { ...match, x: best.x, y: best.y, scale: heightScale, score: best.score } : match
+  })
+}
+
 export function buildAlignment(
   profileKey: string,
   client: Rect,
@@ -288,7 +339,7 @@ export function buildAlignment(
   const width = client.w
   // The HUD scales with the client height, not with the captured window frame
   const fallbackScale = client.h / REFERENCE_HEIGHT
-  const snap = (scale: number) => (Math.abs(scale / fallbackScale - 1) <= HEIGHT_SCALE_SNAP ? fallbackScale : scale)
+  const snap = (scale: number) => (isHeightScale(scale, fallbackScale) ? fallbackScale : scale)
   const carried = (group: HudGroup): GroupTransform | null => {
     const transform = previous?.groups[group]
     if (!transform || (transform.source !== 'anchor' && transform.source !== 'cached')) return null
@@ -299,12 +350,17 @@ export function buildAlignment(
   const buyXp = found('buy_xp')
   if (buyXp) {
     let scale = buyXp.scale
-    const rerollLabel = found('reroll_label')
-    if (rerollLabel) {
-      const distanceScale = (rerollLabel.y - buyXp.y) / (REFERENCE_ANCHOR_RECTS.reroll_label.y - REFERENCE_ANCHOR_RECTS.buy_xp.y)
-      if (Math.abs(distanceScale / scale - 1) <= BOTTOM_SCALE_AGREEMENT) scale = distanceScale
+    const distanceScale = bottomDistanceScale(matches)
+    // A distance at the height scale wins over a label matched at another size (see refineMatchesAtHeightScale)
+    if (distanceScale !== null && (isHeightScale(distanceScale, fallbackScale) || Math.abs(distanceScale / scale - 1) <= BOTTOM_SCALE_AGREEMENT)) {
+      scale = distanceScale
     }
-    bottom = transformFromMatch(buyXp, snap(scale))
+    const bottomScale = snap(scale)
+    // Place the group from an anchor that was matched at this very scale: a label matched at another
+    // size sits a few px off (buy_xp failed to refine on 1600x900 while reroll_label refined)
+    const rerollLabel = found('reroll_label')
+    const placedAnchor = buyXp.scale !== bottomScale && rerollLabel?.scale === bottomScale ? rerollLabel : buyXp
+    bottom = transformFromMatch(placedAnchor, bottomScale)
   } else {
     bottom = carried('bottom') ?? fallbackTransform('bottom', client, fallbackScale, 'fallback')
   }

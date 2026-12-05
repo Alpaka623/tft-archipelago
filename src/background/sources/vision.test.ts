@@ -8,7 +8,8 @@ vi.mock('../app-state', () => ({
 vi.mock('../rules/engine', () => ({ invalidateRun: vi.fn(), validateCurrentRules: vi.fn() }))
 vi.mock('../rules/bonus-usage', () => ({ consumeBonusItem: vi.fn(), applyPendingTraps: vi.fn() }))
 vi.mock('../archipelago/checks', () => ({ validateImmediateMinorChecks: vi.fn() }))
-vi.mock('../runtime', () => ({ platform: { kind: 'electron' } }))
+const mouse = vi.hoisted(() => ({ lastPress: null as import('../../platform').MousePress | null }))
+vi.mock('../runtime', () => ({ platform: { kind: 'electron', getLastMousePress: async () => mouse.lastPress } }))
 
 type VisionModule = typeof import('./vision')
 type StateModule = typeof import('../state')
@@ -43,6 +44,7 @@ beforeEach(async () => {
   vision = await import('./vision')
   state = await import('../state')
   vision.handleVisionGameState(frame(true, FIRST_SHOP))
+  mouse.lastPress = null
 })
 
 afterEach(() => {
@@ -190,5 +192,77 @@ describe('fast XP buys and menu gating', () => {
 
     expect(state.shop.baseline).toEqual(['a1', 'b1', 'c1', 'Sold', 'Sold'])
     expect(state.economy.xpBuysThisRound).toBe(0)
+  })
+})
+
+describe('vision augment rerolls', () => {
+  // Card fingerprints measured on Set 19 (2560x1440, 2026-12-05)
+  const CARDS = ['1a6c161e1e2ce046', '8f2b555d3396dcac', 'c3a68b93b49bb82d']
+  const HOVERED_FIRST = '1c6c161c1c2ccc06'
+  const HOVERED_SECOND = '0e2b555d3397c9ac'
+  // the first card hovered with its icon grown and moved up: 19 bits from the unhovered card
+  const ENLARGED_FIRST = '3e563f1e4e2ad80f'
+
+  function augmentFrame(cards: string[]): VisionGameState {
+    return { ...frame(false, FIRST_SHOP), augmentScreenVisible: true, augmentHeaderGone: false, augmentCards: cards }
+  }
+
+  beforeEach(() => {
+    // no calibration or alignment in the tests: the fallback reroll blockers sit on the Set 19 buttons
+    state.session.gameWidth = 2560
+    state.session.gameHeight = 1440
+  })
+
+  async function showCards(cards: string[]): Promise<void> {
+    vision.handleVisionGameState(augmentFrame(cards))
+    await vi.advanceTimersByTimeAsync(3000)
+  }
+
+  // The middle reroll button of a 2560x1440 client: x 1214-1345, y 1152-1205
+  function press(y: number): void {
+    mouse.lastPress = { at: Date.now(), x: 1280, y, clientWidth: 2560, clientHeight: 1440 }
+  }
+
+  it('does not count hovering a card, which enlarges and lights it up, as a reroll', async () => {
+    await showCards(CARDS)
+    await showCards([CARDS[0]!, HOVERED_SECOND, CARDS[2]!])
+    await showCards([HOVERED_FIRST, CARDS[1]!, CARDS[2]!])
+    await showCards([ENLARGED_FIRST, CARDS[1]!, CARDS[2]!])
+    await showCards(CARDS)
+
+    expect(state.augments.rerollsUsed).toBe(0)
+  })
+
+  it('counts a replaced card after a click on the reroll buttons, also while another card is hovered', async () => {
+    await showCards(CARDS)
+    await showCards([HOVERED_FIRST, CARDS[1]!, CARDS[2]!])
+    press(1180)
+    // a different augment in the third slot (the second card's art)
+    await showCards([HOVERED_FIRST, CARDS[1]!, CARDS[1]!])
+
+    expect(state.augments.rerollsUsed).toBe(1)
+  })
+
+  it('counts one reroll per click, so a hover right after a reroll is not another one', async () => {
+    await showCards(CARDS)
+    press(1180)
+    await showCards([CARDS[0]!, CARDS[1]!, CARDS[0]!])
+    await showCards([ENLARGED_FIRST, CARDS[1]!, CARDS[0]!])
+
+    expect(state.augments.rerollsUsed).toBe(1)
+  })
+
+  it('does not count a card change after a click outside the reroll buttons, long ago or at another size', async () => {
+    await showCards(CARDS)
+    press(700)
+    await showCards([ENLARGED_FIRST, CARDS[1]!, CARDS[2]!])
+    mouse.lastPress = { at: Date.now(), x: 1280, y: 1180, clientWidth: 1920, clientHeight: 1080 }
+    await showCards([CARDS[0]!, CARDS[1]!, CARDS[2]!])
+    await showCards([ENLARGED_FIRST, CARDS[1]!, CARDS[2]!])
+    press(1180)
+    await vi.advanceTimersByTimeAsync(5000)
+    await showCards([ENLARGED_FIRST, CARDS[0]!, CARDS[2]!])
+
+    expect(state.augments.rerollsUsed).toBe(0)
   })
 })

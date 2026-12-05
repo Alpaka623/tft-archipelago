@@ -27,6 +27,24 @@ export interface VisionCalibration {
 
 export type ReferenceField = 'shopReferenceFingerprint' | 'augmentReferenceFingerprint'
 
+// Bundled references that a game update made wrong. Saving the calibration writes the bundled
+// values into the player's file too, so a saved copy of one of these is dropped on load and the
+// current bundled reference applies again.
+// Set 19 moved the augment screen's "Choose One" header 22 px up (Set 18 reference below).
+export const RETIRED_REFERENCE_FINGERPRINTS: Record<ReferenceField, string[]> = {
+  shopReferenceFingerprint: [],
+  augmentReferenceFingerprint: ['82e34b590c49cacb'],
+}
+
+function dropRetiredReferences(profile: ProfileCalibration): ProfileCalibration {
+  const cleaned = { ...profile }
+  for (const [field, retired] of Object.entries(RETIRED_REFERENCE_FINGERPRINTS) as [ReferenceField, string[]][]) {
+    const saved = cleaned[field]
+    if (saved !== undefined && retired.includes(saved)) delete cleaned[field]
+  }
+  return cleaned
+}
+
 export function getBundledCalibration(): VisionCalibration {
   return structuredClone(calibrationDefaultsData as VisionCalibration)
 }
@@ -98,7 +116,8 @@ export class CalibrationStore {
     try {
       const parsed = JSON.parse(content) as VisionCalibration
       if (parsed.version !== 1 || typeof parsed.profiles !== 'object') return
-      for (const [profileKey, profile] of Object.entries(parsed.profiles)) {
+      for (const [profileKey, savedProfile] of Object.entries(parsed.profiles)) {
+        const profile = dropRetiredReferences(savedProfile)
         const bundled = this.calibration.profiles[profileKey]
         this.calibration.profiles[profileKey] = {
           ...bundled,

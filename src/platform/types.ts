@@ -93,6 +93,8 @@ export interface Platform {
   getCaptureSourceId(): Promise<string | null>
   // Offset of the game client area inside the captured frame (Electron only, null on Overwolf)
   getCaptureGeometry(): Promise<CaptureGeometry | null>
+  // Last primary mouse press over the game client (Electron only, null on Overwolf)
+  getLastMousePress(): Promise<MousePress | null>
   // Read-only GET on the Riot client's local API (Electron only); null when the client is not reachable
   clientApiGet(apiPath: string): Promise<ClientApiResponse | null>
   // Electron shows a save dialog, Overwolf writes to Documents/TFTArchipelago. null = cancelled/failed
@@ -171,6 +173,16 @@ export interface ClientApiResponse {
 export interface CaptureGeometry {
   offsetX: number
   offsetY: number
+  clientWidth: number
+  clientHeight: number
+}
+
+// A primary mouse button press, in physical pixels relative to the game client area
+export interface MousePress {
+  // Date.now() of the press
+  at: number
+  x: number
+  y: number
   clientWidth: number
   clientHeight: number
 }

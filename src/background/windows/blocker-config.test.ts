@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   BLOCKER_DEFS,
+  dropRetiredDefaultRects,
   getDefaultRect,
   getProfileKey,
   mergeBlockerConfigs,
@@ -111,5 +112,49 @@ describe('rectsAgree', () => {
     expect(rectsAgree({ x: 125, y: 110, w: 100, h: 40 }, measured)).toBe(true)
     expect(rectsAgree({ x: 126, y: 100, w: 100, h: 40 }, measured)).toBe(false)
     expect(rectsAgree({ x: 100, y: 111, w: 100, h: 40 }, measured)).toBe(false)
+  })
+})
+
+describe('dropRetiredDefaultRects', () => {
+  it('drops saved augment reroll rects at the Set 18 position at any resolution, keeps others', () => {
+    const cleaned = dropRetiredDefaultRects({
+      version: 3,
+      profiles: {
+        '2560x1440': {
+          augment_reroll_1_blocker: { x: 665, y: 1109, w: 141, h: 77 },
+          // nudged by the player, still on the old button position
+          augment_reroll_2_blocker: { x: 1211, y: 1112, w: 138, h: 72 },
+          // already moved to the Set 19 buttons
+          augment_reroll_3_blocker: { x: 1784, y: 1144, w: 140, h: 70 },
+          shop_slot_4_blocker: { x: 1400, y: 1230, w: 262, h: 206 },
+        },
+        // Set 18 rects that the HUD alignment had scaled to 1920x1080
+        '1920x1080': {
+          augment_reroll_1_blocker: { x: 500, y: 836, w: 106, h: 58 },
+          augment_reroll_2_blocker: { x: 906, y: 860, w: 108, h: 50 },
+        },
+        // ultrawide: the HUD stays centered
+        '3440x1440': {
+          augment_reroll_1_blocker: { x: 1105, y: 1109, w: 141, h: 77 },
+          augment_reroll_2_blocker: { x: 665, y: 1109, w: 141, h: 77 },
+        },
+        unknown: {
+          augment_reroll_1_blocker: { x: 665, y: 1109, w: 141, h: 77 },
+        },
+      },
+    })
+
+    expect(cleaned.profiles['2560x1440']).toEqual({
+      augment_reroll_3_blocker: { x: 1784, y: 1144, w: 140, h: 70 },
+      shop_slot_4_blocker: { x: 1400, y: 1230, w: 262, h: 206 },
+    })
+    expect(cleaned.profiles['1920x1080']).toEqual({ augment_reroll_2_blocker: { x: 906, y: 860, w: 108, h: 50 } })
+    expect(cleaned.profiles['3440x1440']).toEqual({ augment_reroll_2_blocker: { x: 665, y: 1109, w: 141, h: 77 } })
+    expect(cleaned.profiles['unknown']).toEqual({ augment_reroll_1_blocker: { x: 665, y: 1109, w: 141, h: 77 } })
+  })
+
+  it('places the fallback augment reroll blockers on the Set 19 buttons', () => {
+    const reroll = BLOCKER_DEFS.find(def => def.windowName === 'augment_reroll_2_blocker')!
+    expect(getDefaultRect(reroll, 2560, 1440)).toEqual({ x: 1208, y: 1147, w: 144, h: 67 })
   })
 })

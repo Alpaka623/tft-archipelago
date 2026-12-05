@@ -8,20 +8,18 @@ import { logGep } from '../log'
 import { getUsableFreeAugmentPicks } from '../rules/bonus-usage'
 import { platform } from '../runtime'
 import { getPendingVisionAugmentRerolls } from '../sources/vision'
-import { blockers, session, shop, type BlockerRect } from '../state'
+import { blockers, shop, type BlockerRect } from '../state'
 import {
   BLOCKER_DEFS,
   clampBlockerRect,
   cloneBlockerProfile,
-  getDefaultRect,
-  getProfileKey,
+  dropRetiredDefaultRects,
   mergeBlockerConfigs,
   normalizeBlockerConfig,
-  rectsAgree,
   serializeBlockerConfig,
   type BlockerConfigV3,
-  type BlockerDef,
 } from './blocker-config'
+import { getAbsoluteRect, getActiveBlockerProfile, getCurrentProfileKey } from './blocker-rects'
 import {
   SHOP_BLOCKER_HIDE_DELAY_MS,
   computeBlockerStateKey,
@@ -39,10 +37,6 @@ const windowIds: Record<string, string | null> = Object.fromEntries(
 const windowsOpening = new Set<string>()
 let lastSyncedStateKey = ''
 
-function getCurrentProfileKey(): string {
-  return getProfileKey(session.gameWidth, session.gameHeight)
-}
-
 function getBundledBlockerConfig(): BlockerConfigV3 {
   return normalizeBlockerConfig(defaultBlockerProfilesData)
 }
@@ -57,7 +51,7 @@ function readBlockerConfig(callback: (config: BlockerConfigV3) => void): void {
     }
 
     try {
-      callback(mergeBlockerConfigs(bundledConfig, normalizeBlockerConfig(JSON.parse(content))))
+      callback(mergeBlockerConfigs(bundledConfig, dropRetiredDefaultRects(normalizeBlockerConfig(JSON.parse(content)))))
     } catch (error) {
       console.warn('Failed to parse blocker config:', error)
       callback(bundledConfig)
@@ -68,11 +62,6 @@ function readBlockerConfig(callback: (config: BlockerConfigV3) => void): void {
 function writeBlockerConfig(config: BlockerConfigV3, callback: (success: boolean) => void): void {
   const payload = serializeBlockerConfig(config, getBundledBlockerConfig().profiles)
   void platform.writeDocumentsFile(BLOCKER_CONFIG_PATH, payload).then(callback)
-}
-
-function getActiveBlockerProfile(): Record<string, BlockerRect> {
-  if (!blockers.profiles) return {}
-  return blockers.profiles[getCurrentProfileKey()] ?? {}
 }
 
 function ensureActiveBlockerProfile(): Record<string, BlockerRect> {
@@ -95,20 +84,6 @@ function sendCalibrationMode(windowId: string, enabled: boolean): void {
 
 function broadcastCalibrationModeToBlockers(enabled: boolean): void {
   broadcastToBlockerWindows({ id: 'BLOCKER_CALIBRATION_MODE_UPDATE', content: { enabled } })
-}
-
-// Priority: calibrated rect for this resolution (unless an anchored vision measurement disagrees),
-// then the vision HUD alignment, then linear scaling
-function getAbsoluteRect(def: BlockerDef, overrides: Record<string, BlockerRect>): BlockerRect {
-  const alignment = blockers.visionAlignment?.profileKey === getCurrentProfileKey() ? blockers.visionAlignment : null
-  const aligned = alignment?.blockerRects[def.windowName]
-  const calibrated = overrides[def.windowName]
-  // A measured HUD position beats a calibration that disagrees with it: calibrations are taken in one
-  // window mode, and windowed TFT at 2560x1440 drew the bottom HUD 141 px right of the fullscreen
-  // calibration. Small manual tweaks and calibration mode itself keep the calibrated rect.
-  const isMeasured = aligned !== undefined && alignment?.anchoredBlockers?.includes(def.windowName) === true
-  if (isMeasured && calibrated && !blockers.isCalibrationMode && !rectsAgree(calibrated, aligned)) return aligned
-  return calibrated ?? aligned ?? getDefaultRect(def, session.gameWidth, session.gameHeight)
 }
 
 function areShopBlockersShown(state: AppState): boolean {

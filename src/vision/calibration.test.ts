@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Platform } from '../platform'
-import { CalibrationStore, mergeDigitTemplates, REFERENCE_PROFILE } from './calibration'
+import { CalibrationStore, mergeDigitTemplates, REFERENCE_PROFILE, RETIRED_REFERENCE_FINGERPRINTS } from './calibration'
 
 describe('mergeDigitTemplates', () => {
   it('preserves newly bundled glyphs alongside older saved glyphs without duplicates', () => {
@@ -74,5 +74,29 @@ describe('CalibrationStore.load', () => {
     await store.load()
 
     expect(store.getCachedAlignment(REFERENCE_PROFILE)).toBeNull()
+  })
+
+  it('drops a saved copy of a retired reference so the bundled Set 19 one applies', async () => {
+    const custom = '0123456789abcdef'
+    const saved = JSON.stringify({
+      version: 1,
+      profiles: {
+        [REFERENCE_PROFILE]: { augmentReferenceFingerprint: RETIRED_REFERENCE_FINGERPRINTS.augmentReferenceFingerprint[0] },
+        '1920x1080': { augmentReferenceFingerprint: custom },
+      },
+    })
+    const platform = {
+      readDocumentsFile: async () => saved,
+      writeDocumentsFile: async () => true,
+    } as unknown as Platform
+
+    const store = new CalibrationStore(platform)
+    await store.load()
+
+    const bundled = new CalibrationStore(platform).getReferenceFingerprint(REFERENCE_PROFILE, 'augmentReferenceFingerprint')
+    expect(bundled).not.toBe(RETIRED_REFERENCE_FINGERPRINTS.augmentReferenceFingerprint[0])
+    expect(store.getReferenceFingerprint(REFERENCE_PROFILE, 'augmentReferenceFingerprint')).toBe(bundled)
+    // A reference the player set for another resolution is theirs
+    expect(store.getReferenceFingerprint('1920x1080', 'augmentReferenceFingerprint')).toBe(custom)
   })
 })

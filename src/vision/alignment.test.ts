@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   REFERENCE_ANCHOR_RECTS,
   buildAlignment,
+  refineMatchesAtHeightScale,
   markAlignmentCached,
   promoteTrustedGroups,
   type AnchorMatch,
@@ -135,5 +136,70 @@ describe('markAlignmentCached', () => {
     expect(cached.groups.bottom.source).toBe('cached')
     expect(cached.groups.top.source).toBe('fallback')
     expect(cached.groups.augment.source).toBe('derived')
+  })
+})
+
+describe('refineMatchesAtHeightScale', () => {
+  // Box-resamples the anchor template to `scale` and draws it into a noise frame at (left, top)
+  function frameWithAnchor(name: string, scale: number, left: number, top: number) {
+    const anchor = REFERENCE_ANCHOR_RECTS[name]
+    const frame = { values: new Float32Array(1920 * 1200), width: 1920, height: 1200 }
+    let seed = 7
+    for (let index = 0; index < frame.values.length; index++) {
+      seed = (seed * 1103515245 + 12345) % 2147483648
+      frame.values[index] = seed % 256
+    }
+    const width = Math.round(anchor.w * scale)
+    const height = Math.round(anchor.h * scale)
+    for (let ty = 0; ty < height; ty++) {
+      for (let tx = 0; tx < width; tx++) {
+        const y0 = (ty * anchor.h) / height, y1 = ((ty + 1) * anchor.h) / height
+        const x0 = (tx * anchor.w) / width, x1 = ((tx + 1) * anchor.w) / width
+        let sum = 0
+        let count = 0
+        for (let y = Math.floor(y0); y < Math.max(Math.floor(y0) + 1, Math.ceil(y1)); y++) {
+          for (let x = Math.floor(x0); x < Math.max(Math.floor(x0) + 1, Math.ceil(x1)); x++) {
+            sum += anchor.gray[y * anchor.w + x]!
+            count++
+          }
+        }
+        frame.values[(top + ty) * frame.width + left + tx] = sum / count
+      }
+    }
+    return frame
+  }
+
+  it('places a match found at a slightly wrong scale where the anchor is at the height scale', () => {
+    // 1920x1200 windowed: buy_xp matched at 0.873 and 2 px too high instead of 0.833
+    const heightScale = 1200 / 1440
+    const frame = frameWithAnchor('buy_xp', heightScale, 176, 1043)
+    const found: AnchorMatch = { name: 'buy_xp', group: 'bottom', x: 177, y: 1041, scale: 0.873, score: 0.95 }
+
+    const [placed] = refineMatchesAtHeightScale(frame, [found], 1200)
+
+    expect(placed).toMatchObject({ x: 176, y: 1043, scale: heightScale })
+    expect(placed!.score).toBeGreaterThan(0.99)
+  })
+
+  it('trusts the bottom anchor distance over a label matched at another size', () => {
+    // 1600x900 windowed (client at y 32): buy_xp matched at 0.68, reroll_label at 0.625
+    const matches: AnchorMatch[] = [
+      { name: 'buy_xp', group: 'bottom', x: 212, y: 812, scale: 0.68, score: 0.907 },
+      { name: 'reroll_label', group: 'bottom', x: 214, y: 877, scale: 0.625, score: 0.895 },
+    ]
+
+    const { bottom } = buildAlignment('1600x900', { x: 1, y: 32, w: 1600, h: 900 }, matches).groups
+
+    expect(bottom.scale).toBe(0.625)
+    expect(bottom.offsetY).toBeCloseTo(30.75, 5)
+    expect(bottom.offsetX).toBeCloseTo(0.25, 5)
+  })
+
+  it('keeps matches far from the height scale or below the minimum score as they are', () => {
+    const frame = frameWithAnchor('buy_xp', 1200 / 1440, 176, 1043)
+    const otherScale: AnchorMatch = { name: 'buy_xp', group: 'bottom', x: 176, y: 1043, scale: 0.7, score: 0.95 }
+    const weak: AnchorMatch = { name: 'buy_xp', group: 'bottom', x: 170, y: 1040, scale: 0.85, score: 0.6 }
+
+    expect(refineMatchesAtHeightScale(frame, [otherScale, weak], 1200)).toEqual([otherScale, weak])
   })
 })

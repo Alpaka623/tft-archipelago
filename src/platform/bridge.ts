@@ -11,6 +11,7 @@ import type {
   FileEncoding,
   GameState,
   GameStateChange,
+  MousePress,
   PlatformMessage,
   PlatformRect,
   PlatformWindowInfo,
@@ -47,6 +48,7 @@ export type BridgeRequest =
   | { type: 'listCandidateWindows' }
   | { type: 'getCaptureSourceId' }
   | { type: 'getCaptureGeometry' }
+  | { type: 'getLastMousePress' }
   | { type: 'clientApiGet'; apiPath: string }
   | { type: 'saveDownload'; download: SaveDownloadRequest }
   | { type: 'pruneViolationEvidence' }
@@ -80,6 +82,7 @@ export interface BridgeResponses {
   listCandidateWindows: CandidateWindowInfo[]
   getCaptureSourceId: string | null
   getCaptureGeometry: CaptureGeometry | null
+  getLastMousePress: MousePress | null
   clientApiGet: ClientApiResponse | null
   saveDownload: string | null
   pruneViolationEvidence: EvidencePruneResult

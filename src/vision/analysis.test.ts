@@ -43,6 +43,25 @@ describe('extractGlyphs', () => {
     expect(extractGlyphs(imageOf(rows.map(row => row.slice(0, 7) + row[7] + row.slice(7, 9))), 110)).toHaveLength(2)
   })
 
+  it('drops ink above the text line, such as the streak flame tip in the 720p gold region', () => {
+    // "92" with the flame tip in the top right corner, as measured at 1280x720
+    const rows = [
+      '.............####',
+      '..............###',
+      '...............##',
+      '.................',
+      '.###...###.......',
+      '#...#.#...#......',
+      '#...#.....#......',
+      '.####....#.......',
+      '....#...#........',
+      '...#...#.........',
+      '.##...#####......',
+      '.................',
+    ]
+    expect(extractGlyphs(imageOf(rows), 110)).toHaveLength(2)
+  })
+
   it('finds no glyphs in a region with only single-pixel specks', () => {
     expect(extractGlyphs(imageOf(['....#....', '.........', '.#.....#.']), 110)).toEqual([])
   })

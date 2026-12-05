@@ -1,8 +1,13 @@
-// TFT keeps the mouse captured while it is in the foreground, so Windows sends every click to the
-// game even when the cursor is over an overlay window. This forwards the primary button to the
-// in-game window under the cursor through Chromium's own input pipeline. It only reads the cursor
-// and button state; the game still receives its click (nothing is blocked or injected into it).
+// Forwards the primary button to the in-game window under the cursor through Chromium's own input
+// pipeline, because Windows does not deliver those clicks to the window itself:
+// - While TFT holds the mouse capture, Windows sends every click to the game, even over our windows.
+// - Windows that are not focusable never get a real click: Chromium answers WM_MOUSEACTIVATE with
+//   MA_NOACTIVATEANDEAT, so Windows drops the press. Since Set 19, TFT takes the capture only after
+//   a press on its own window, so a click on a widget usually arrives without capture.
+// It only reads the cursor and button state; the game still receives its click (nothing is blocked
+// or injected into it).
 import { screen } from 'electron'
+import type { MousePress } from '../src/platform/types'
 import { getCursorPhysicalPoint, isPrimaryMouseButtonDown } from './game-monitor'
 import type { GameTracker } from './game-tracker'
 import type { ManagedWindow, WindowManager } from './window-manager'
@@ -19,6 +24,11 @@ interface ForwardTarget {
   y: number
 }
 
+// Calibration makes blockers focusable for their drags; those get real clicks again
+function canReceiveRealClicks(managed: ManagedWindow): boolean {
+  return managed.win.isFocusable()
+}
+
 export class ClickForwarder {
   private timer: NodeJS.Timeout | null = null
   private wasButtonDown = false
@@ -28,12 +38,18 @@ export class ClickForwarder {
   private pendingPress: { managed: ManagedWindow; pressPoint: Electron.Point; startedAt: number } | null = null
   private lastMoveKey = ''
   private lastPollErrorAt = 0
+  // Lets vision tell a clicked augment reroll from a card that only lit up under the cursor
+  private lastPress: MousePress | null = null
 
   constructor(private readonly game: GameTracker, private readonly windows: WindowManager) {}
 
   start(): void {
     if (this.timer || !this.game.monitor) return
     this.timer = setInterval(() => this.safePoll(), POLL_INTERVAL_MS)
+  }
+
+  getLastPress(): MousePress | null {
+    return this.lastPress ? { ...this.lastPress } : null
   }
 
   stop(): void {
@@ -65,6 +81,7 @@ export class ClickForwarder {
 
     const physical = getCursorPhysicalPoint()
     const cursor = screen.screenToDipPoint(physical)
+    if (isButtonDown && !wasButtonDown) this.recordPress(physical)
 
     if (this.pressed) {
       const target = this.toTarget(this.pressed, cursor)
@@ -79,24 +96,24 @@ export class ClickForwarder {
       return
     }
 
-    // A press over an overlay window: the game takes the capture once it handles the press, which
-    // can be a frame after the button went down (even after a quick release). No capture within
-    // CAPTURE_WAIT_MS means the window got the real click.
+    // A press over a window that cannot get the real click is forwarded at once. Over a focusable
+    // window, the game takes the capture once it handles the press, which can be a frame after the
+    // button went down (even after a quick release); no capture within CAPTURE_WAIT_MS means the
+    // window got the real click.
     if (isButtonDown && !wasButtonDown) {
       const hit = this.hitTest(cursor)
+      if (hit && !canReceiveRealClicks(hit.managed)) {
+        this.pendingPress = null
+        this.forwardPress(hit, isButtonDown)
+        return
+      }
       this.pendingPress = hit ? { managed: hit.managed, pressPoint: cursor, startedAt: Date.now() } : null
     }
     if (this.pendingPress) {
       const target = this.toTarget(this.pendingPress.managed, this.pendingPress.pressPoint)
       if (target && isCaptured) {
         this.pendingPress = null
-        console.log(`Click forwarded to ${target.managed.name}`, { x: target.x, y: target.y })
-        this.send(target, 'mouseDown')
-        this.pressed = target.managed
-        if (!isButtonDown) {
-          this.send(target, 'mouseUp')
-          this.pressed = null
-        }
+        this.forwardPress(target, isButtonDown)
         return
       }
       if (!target || Date.now() - this.pendingPress.startedAt > CAPTURE_WAIT_MS) {
@@ -105,8 +122,9 @@ export class ClickForwarder {
       }
     }
 
-    // Hover only matters while the game holds the capture; otherwise the window gets real moves
-    const hit = isCaptured && !isButtonDown ? this.hitTest(cursor) : null
+    // A focusable window gets real moves unless the game holds the capture
+    const hover = isButtonDown ? null : this.hitTest(cursor)
+    const hit = hover && (isCaptured || !canReceiveRealClicks(hover.managed)) ? hover : null
     if (this.hovered && this.hovered !== hit?.managed) {
       const previous = this.toTarget(this.hovered, cursor)
       if (previous) this.send(previous, 'mouseLeave')
@@ -119,6 +137,28 @@ export class ClickForwarder {
       this.send(hit, 'mouseEnter')
     }
     this.sendMove(hit)
+  }
+
+  private recordPress(physical: Electron.Point): void {
+    const client = this.game.getGameClientRect()
+    if (!client) return
+    this.lastPress = {
+      at: Date.now(),
+      x: physical.x - client.x,
+      y: physical.y - client.y,
+      clientWidth: client.width,
+      clientHeight: client.height,
+    }
+  }
+
+  private forwardPress(target: ForwardTarget, isButtonDown: boolean): void {
+    console.log(`Click forwarded to ${target.managed.name}`, { x: target.x, y: target.y })
+    this.send(target, 'mouseDown')
+    this.pressed = target.managed
+    if (!isButtonDown) {
+      this.send(target, 'mouseUp')
+      this.pressed = null
+    }
   }
 
   private hitTest(cursor: Electron.Point): ForwardTarget | null {

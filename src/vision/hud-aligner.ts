@@ -12,6 +12,7 @@ import {
   mapRect,
   markAlignmentCached,
   promoteTrustedGroups,
+  refineMatchesAtHeightScale,
   verifyAnchor,
   type AnchorMatch,
   type HudAlignment,
@@ -282,15 +283,17 @@ export class HudAligner {
       // change): a match from the old frame must not confirm anything for what comes next
       if (this.trustGeneration !== generation) return
 
+      const clientRect = this.getClientRectInFrame()
+      const placedMatches = refineMatchesAtHeightScale(frameGray, matches, clientRect.h)
       const alignment = promoteTrustedGroups(
-        buildAlignment(profileKey, this.getClientRectInFrame(), matches, previous, this.trustedGroups),
+        buildAlignment(profileKey, clientRect, placedMatches, previous, this.trustedGroups),
         this.trustedGroups,
       )
       const isConfirmed = this.trustedGroups.has('bottom')
       this.current = alignment
       // Only an alignment whose bottom group is confirmed in this match is worth keeping; a run where just
       // the stage icon matched used to save a stale bottom group and stop all further searches
-      if (isConfirmed && matches.some(match => match.score >= ANCHOR_MIN_SCORE)) this.saveIfChanged(profileKey, alignment)
+      if (isConfirmed && placedMatches.some(match => match.score >= ANCHOR_MIN_SCORE)) this.saveIfChanged(profileKey, alignment)
       this.sendToBackground()
       const alignmentKey = JSON.stringify([profileKey, alignment.groups])
       if (alignmentKey === this.lastLoggedKey) return
@@ -299,7 +302,7 @@ export class HudAligner {
         profileKey,
         durationMs: Math.round(performance.now() - startedAt),
         groups: alignment.groups,
-        matches: matches.map(({ name, score, scale, x, y }) => ({ name, score: Math.round(score * 1000) / 1000, scale, x, y })),
+        matches: placedMatches.map(({ name, score, scale, x, y }) => ({ name, score: Math.round(score * 1000) / 1000, scale, x, y })),
       }))
     } finally {
       this.isAligning = false

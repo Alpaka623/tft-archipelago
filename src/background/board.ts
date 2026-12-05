@@ -35,39 +35,29 @@ function getChampionBaseTraits(championId: string): string[] {
   return championTraits[championId] ?? championTraits[getCanonicalChampionId(championId)] ?? []
 }
 
-// Count trait contributions from unique canonical champions + emblems
+// Count each trait once per unique canonical champion. An emblem gives its champion the trait, so
+// copies of one champion count once even when several hold the emblem (Set 19: Rakan's Boy Band
+// clones copy his Emblem items), and an emblem on a champion that already has the trait adds nothing.
 function countBoardTraits(units: { championId: string; itemIds: string[] }[]): Map<string, number> {
   const championsByTrait = new Map<string, Set<string>>()
-  const emblemsByTrait = new Map<string, number>()
+  const addChampion = (trait: string, championId: string) => {
+    const champions = championsByTrait.get(trait) ?? new Set<string>()
+    champions.add(championId)
+    championsByTrait.set(trait, champions)
+  }
 
   for (const unit of units) {
     const championId = getCanonicalChampionId(unit.championId)
-    const baseTraits = getChampionBaseTraits(unit.championId)
-
-    for (const trait of baseTraits) {
-      const champions = championsByTrait.get(trait) ?? new Set<string>()
-      champions.add(championId)
-      championsByTrait.set(trait, champions)
-    }
-
+    for (const trait of getChampionBaseTraits(unit.championId)) addChampion(trait, championId)
     for (const itemId of unit.itemIds) {
-      for (const trait of itemGrantedTraits[itemId] ?? []) {
-        // An emblem on a unit that already has the trait adds nothing
-        if (baseTraits.includes(trait)) continue
-        emblemsByTrait.set(trait, (emblemsByTrait.get(trait) ?? 0) + 1)
-      }
+      for (const trait of itemGrantedTraits[itemId] ?? []) addChampion(trait, championId)
     }
   }
 
-  const traitNames = new Set([...championsByTrait.keys(), ...emblemsByTrait.keys()])
-  const counts = new Map<string, number>()
-  for (const name of traitNames) {
-    counts.set(name, (championsByTrait.get(name)?.size ?? 0) + (emblemsByTrait.get(name) ?? 0))
-  }
-  return counts
+  return new Map([...championsByTrait].map(([name, champions]) => [name, champions.size]))
 }
 
-// The EoG file has no trait counts, so count unique champions + emblems like the GEP path
+// The EoG file has no trait counts, so count unique champions with their emblems like the GEP path
 export function computeClientBoardTraits(units: { championId: string; itemIds: string[] }[]): ClientBoardTrait[] {
   return [...countBoardTraits(units).entries()].map(([name, numUnits]) => {
     const breakpoints = traitBreakpoints[name] ?? []

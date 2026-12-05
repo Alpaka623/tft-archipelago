@@ -252,6 +252,10 @@ export function createOverwolfPlatform(): Platform {
     getCaptureGeometry() {
       return Promise.resolve(null)
     },
+
+    getLastMousePress() {
+      return Promise.resolve(null)
+    },
     // Match results come from GEP on Overwolf
     clientApiGet() {
       return Promise.resolve(null)

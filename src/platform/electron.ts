@@ -55,6 +55,7 @@ export function createElectronPlatform(bridge: ElectronBridge): Platform {
     listCandidateWindows: () => bridge.invoke({ type: 'listCandidateWindows' }),
     getCaptureSourceId: () => bridge.invoke({ type: 'getCaptureSourceId' }),
     getCaptureGeometry: () => bridge.invoke({ type: 'getCaptureGeometry' }),
+    getLastMousePress: () => bridge.invoke({ type: 'getLastMousePress' }),
     clientApiGet: (apiPath) => bridge.invoke({ type: 'clientApiGet', apiPath }),
     saveDownload: (download) => bridge.invoke({ type: 'saveDownload', download }),
     pruneViolationEvidence: () => bridge.invoke({ type: 'pruneViolationEvidence' }),
